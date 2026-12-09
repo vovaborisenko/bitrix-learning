@@ -1,0 +1,12 @@
+<?php
+$MESS["LANDING_CMP_PAR_DRAFT_MODE"] = "Әрқашан шимай режимінде жұмыс істеу";
+$MESS["LANDING_CMP_PAR_LANDING_TYPE"] = "Тек көрсетілген сайт түрлері";
+$MESS["LANDING_CMP_PAR_LID"] = "Бет идентификаторы";
+$MESS["LANDING_CMP_PAR_NOT_CHECK_DOMAIN"] = "Сайттың доменінің бар-жоғын тексермеу";
+$MESS["LANDING_CMP_PAR_PAGE_URL_LANDING_VIEW"] = "Бетті редакторда өңдеу сілтемесі";
+$MESS["LANDING_CMP_PAR_PAGE_URL_ROLES"] = "Қолжетімділікті басқару сілтемесі";
+$MESS["LANDING_CMP_PAR_PAGE_URL_SITES"] = "Сайттар тізіміне сілтеме";
+$MESS["LANDING_CMP_PAR_PAGE_URL_SITE_SHOW"] = "Сайт беті тізіміне сілтеме";
+$MESS["LANDING_CMP_PAR_PATH"] = "Сайтқа толық жол";
+$MESS["LANDING_CMP_PAR_SERVER_NAME"] = "Домендік атау";
+$MESS["LANDING_CMP_PAR_SHOW_EDIT_PANEL"] = "Егер құқықтар рұқсат етсе, редактор панелін көрсету";

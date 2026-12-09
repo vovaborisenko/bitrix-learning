@@ -1,0 +1,21 @@
+<?php
+$MESS["LANDING_TPL_ACTION_ADD"] = "Қосу";
+$MESS["LANDING_TPL_ACTION_DEL"] = "Жою";
+$MESS["LANDING_TPL_ACTION_EDIT"] = "Өңдеу";
+$MESS["LANDING_TPL_ACTION_RIGHT"] = "Қолжетімділік құқығын қосу";
+$MESS["LANDING_TPL_ACTION_SAVE"] = "Сақтау";
+$MESS["LANDING_TPL_ARIA_ADD_ACCESS_CODE"] = "Қолжетімділік құқығын қосу: #RIGHT#";
+$MESS["LANDING_TPL_ARIA_DELETE_ACCESS_CODE"] = "#RIGHT# құқығынан #ENTITY# алып тастау";
+$MESS["LANDING_TPL_ARIA_DELETE_RIGHT"] = "#ENTITY# үшін қолжетімділік құқығын жою";
+$MESS["LANDING_TPL_ARIA_DELETE_ROLE"] = "#ROLE# рөлін жою";
+$MESS["LANDING_TPL_ARIA_EDIT_ROLE"] = "#ROLE# рөлін өңдеу";
+$MESS["LANDING_TPL_ARIA_ROLE_SELECT"] = "#ENTITY# үшін рөл";
+$MESS["LANDING_TPL_BUTTON_MODE_TO_ROLE"] = "Рөлдік модельге ауысу";
+$MESS["LANDING_TPL_BUTTON_SAVE"] = "Сақтау";
+$MESS["LANDING_TPL_COL_ACTIONS"] = "Әрекеттер";
+$MESS["LANDING_TPL_COL_ENTITY"] = "Қолжетімділік берілгендер";
+$MESS["LANDING_TPL_COL_NAME"] = "Атауы";
+$MESS["LANDING_TPL_COL_ROLE"] = "Рөл";
+$MESS["LANDING_TPL_COL_ROLES"] = "Рөлдер тізімі";
+$MESS["LANDING_TPL_EXTENDED_MODE"] = "Құқықтардың кеңейтілген моделі қосулы. Сіз белгілі бір сайттың баптауларында құқықтарды орната аласыз.";
+$MESS["LANDING_TPL_TITLE"] = "Қолжетімділік құқықтары";

@@ -1,0 +1,34 @@
+# --- Docker и окружение ---
+.env
+.env_*
+!.env.example
+
+# --- Данные и кэш ---
+# Загруженные пользователями файлы
+/upload/
+# Логи
+*.log
+/logs/
+
+# --- Ядро Битрикс ---
+# Игнорируем всё ядро, кроме пользовательских шаблонов и компонентов,
+# если вы решите оставить их в /bitrix/
+/bitrix/*
+!/bitrix/templates/
+!/bitrix/components/
+
+# --- Зависимости ---
+/vendor/
+/node_modules/
+
+# --- Временные файлы и кэш ---
+*.cache
+*.sql
+*.tar.gz
+*.zip
+.DS_Store
+Thumbs.db
+
+# --- Файлы IDE ---
+.idea/
+.vscode/

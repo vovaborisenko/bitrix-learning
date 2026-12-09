@@ -1,0 +1,165 @@
+.ui-toolbar.--air {
+	width: 100%;
+	padding: 0;
+	min-height: 0;
+	gap: 12px;
+}
+
+.ui-toolbar.--air .ui-toolbar-title-box {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	min-width: auto;
+	padding: 0;
+	margin: 0;
+	font-family: var(--ui-font-family-primary);
+	color: var(--ui-color-base-1);
+	word-wrap: break-word;
+}
+
+.ui-toolbar.--air .ui-toolbar-title-item,
+.ui-toolbar.--air .ui-toolbar-edit-title-input {
+	font-size: 25px;
+	font-weight: var(--ui-font-weight-medium);
+	line-height: 34px;
+}
+
+.ui-toolbar.--air .ui-toolbar-title-item {
+	height: auto;
+}
+
+.ui-toolbar.--air .ui-toolbar-edit-title-input {
+	line-height: 28px; /* because of border-bottom: 1px */
+}
+
+.ui-toolbar.--air .ui-toolbar-star,
+.ui-toolbar.--air .ui-toolbar-fullscreen {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	position: relative;
+	margin-bottom: -3px;
+	cursor: pointer;
+	background: none;
+	border: none;
+	line-height: 1;
+}
+
+.ui-toolbar.--air .ui-toolbar-star:focus-visible,
+.ui-toolbar.--air .ui-toolbar-fullscreen:focus-visible {
+	outline-color: var(--ui-color-accent-main-primary);
+}
+
+.ui-toolbar.--air .ui-toolbar-star-btn-icon,
+.ui-toolbar.--air .ui-toolbar-fullscreen-btn-icon {
+	display: flex;
+	width: 20px;
+	height: 20px;
+	mask-size: contain;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	background-color: var(--ui-color-base-5);
+	background-image: none;
+}
+
+.ui-toolbar.--air .ui-toolbar-star .ui-toolbar-star-btn-icon {
+	mask-image: var(--o-ui-icon-set__path_pin);
+	-webkit-mask-image: var(--o-ui-icon-set__path_pin);
+}
+
+.ui-toolbar.--air .ui-toolbar-star-active .ui-toolbar-star-btn-icon {
+	mask-image: var(--o-ui-icon-set__path_unpin);
+	-webkit-mask-image: var(--o-ui-icon-set__path_unpin);
+}
+
+.ui-toolbar.--air .ui-toolbar-fullscreen .ui-toolbar-fullscreen-btn-icon {
+	mask-image: var(--o-ui-icon-set__path_expand-l);
+	-webkit-mask-image: var(--o-ui-icon-set__path_expand-l);
+}
+
+.ui-toolbar.--air .ui-toolbar-fullscreen:not(.ui-toolbar-star + *) {
+	margin-left: 5px;
+}
+
+.ui-toolbar.--air .ui-toolbar-fullscreen-active .ui-toolbar-fullscreen-btn-icon {
+	mask-image: var(--o-ui-icon-set__path_collapse-l);
+	-webkit-mask-image: var(--o-ui-icon-set__path_collapse-l);
+}
+
+.ui-toolbar.--air .ui-toolbar-title-item-box-buttons {
+	--item-color: var(--ui-color-base-5);
+}
+
+.ui-toolbar.--air .ui-toolbar-copy-link-button-icon {
+	--ui-icon-set__icon-path:  var(--o-ui-icon-set__path_link);
+	--ui-icon-set__icon-color: var(--item-color);
+}
+
+.ui-toolbar.--air .ui-toolbar-edit-title-button-icon {
+	--ui-icon-set__icon-path: var(--o-ui-icon-set__path_edit-m);
+}
+
+.ui-toolbar.--air .ui-toolbar-filter-box .main-ui-filter-search {
+	flex-grow: 0;
+	flex-shrink: 1;
+	flex-basis: auto;
+	max-width: 748px;
+	transition: 0.2s flex-grow ease-in-out;
+}
+
+.ui-toolbar.--air .ui-toolbar-filter-box .main-ui-filter-search:focus-within,
+.ui-toolbar.--air .ui-toolbar-filter-box .main-ui-filter-search--showed {
+	flex-grow: 1;
+}
+
+@container filter-search (max-width: 350px) {
+	.ui-toolbar.--air .ui-toolbar-filter-box .main-ui-filter-search {
+		min-width: 34px;
+	}
+}
+
+.ui-toolbar.--air .ui-toolbar-after-title-box {
+	vertical-align: text-bottom;
+}
+
+.ui-toolbar.--air .ui-toolbar-after-title-buttons,
+.ui-toolbar.--air .ui-toolbar-right-buttons {
+	gap: 0 12px;
+}
+
+.ui-toolbar.--air.--multiline-title .ui-toolbar-after-title-buttons,
+.ui-toolbar.--air.--multiline-title .ui-toolbar-right-buttons {
+	margin-top: 2px;
+	gap: 0 12px;
+}
+
+.ui-toolbar.--air .ui-toolbar-after-title-buttons {
+	padding: 0;
+	margin: 0;
+}
+
+.ui-toolbar.--air .ui-toolbar-title-box + .ui-toolbar-after-title-buttons {
+	margin-left: 0;
+}
+
+/*region Reflow: row spacing for wrapped buttons (WCAG 2.1 AA, 1.4.10)*/
+/*
+	In AIR the button blocks are given gap: 0 12px — that is, the row spacing is zero.
+	When the buttons wrap onto several rows below the breakpoint, the rows stick together.
+	We set row-gap here rather than in style.css: air.css is imported second and, at
+	equal specificity, would override the rule from the base file.
+*/
+@media (max-width: 768px) {
+	.ui-toolbar.--air .ui-toolbar-after-title-buttons {
+		max-width: 100%;
+	}
+
+	.ui-toolbar.--air .ui-toolbar-right-buttons,
+	.ui-toolbar.--air .ui-toolbar-after-title-buttons,
+	.ui-toolbar.--air.--multiline-title .ui-toolbar-right-buttons,
+	.ui-toolbar.--air.--multiline-title .ui-toolbar-after-title-buttons {
+		row-gap: 8px;
+	}
+}
+/*endregion*/

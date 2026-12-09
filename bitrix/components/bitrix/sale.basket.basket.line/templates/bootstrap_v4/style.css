@@ -1,0 +1,285 @@
+.bx-basket { }
+
+.basket-line-block {
+	position: relative;
+	padding-left: 25px;
+	white-space: nowrap;
+	font-size: 13px;
+}
+
+.basket-line-block-icon-cart,
+.basket-line-block-icon-profile {
+	position: relative;
+	margin-right: 10px;
+}
+
+.basket-line-block-icon-cart:after,
+.basket-line-block-icon-profile:after {
+	position: absolute;
+	top: -1px;
+	left: -25px;
+	display: block;
+	width: 20px;
+	height: 20px;
+	content: '';
+}
+
+.basket-line-block-icon-profile:after { background: no-repeat center url(images/profile.svg); }
+
+.basket-line-block-icon-cart:after { background: no-repeat center url(images/cart.svg); }
+
+/*FIXED BASKET*/
+
+@media (min-width: 768px) {
+	.bx-basket-fixed {
+		position: fixed;
+		z-index: 998;
+		overflow: hidden;
+		padding-top: 10px;
+		width: 200px;
+		border: 1px solid #f0f0f0;
+		border-radius: 1px;
+		background: #fff;
+		box-shadow: 0 7px 10px rgba(0, 0, 0, 0.15);
+	}
+
+	.bx-basket-fixed.top { top: 10px }
+
+	.bx-basket-fixed.right { right: 10px }
+
+	.bx-basket-fixed.bottom { bottom: 10px }
+
+	.bx-basket-fixed.left { left: 10px }
+
+	.bx-basket-fixed.bx-max-height { top: 10px; bottom: 10px; }
+}
+
+@media (max-width: 767px) {
+	.bx-basket-fixed {
+		position: fixed;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 998;
+		overflow: hidden;
+		padding-top: 10px;
+		border: 1px solid #f0f0f0;
+		border-radius: 1px;
+		background: #fff;
+		box-shadow: 0 7px 10px rgba(0, 0, 0, 0.15);
+	}
+
+	.bx-basket-fixed.vcenter {
+		bottom: 10px;
+		top: auto !important;
+	}
+
+	.bx-basket-item-list { display: none; }
+
+	/*.bx-basket-fixed */
+}
+
+/* The ring hangs outside the box of a link, and the floating cart cuts it away: the link of the
+   cart stands at the very top edge of the container. It stops cutting only while the focus is
+   inside, the way the list of products of the page of the cart does it
+   (`sale.basket.basket/templates/bootstrap_v4/style.css:558`). Outside the focus the clipping is
+   the one of today. */
+.bx-basket-fixed:has(:focus-visible) { overflow: visible; }
+
+/* The cart stands over the page, and the control the focus scrolls to may come to rest under it.
+   `script.js` writes the room the cart takes at the bottom of the window into the root: the scroll
+   of the focus keeps out of it, and on a narrow screen, where the cart is a bar along the bottom
+   edge, the body is lengthened by the bar, so the end of the page can be scrolled above it. A cart
+   that keeps no room leaves the bottom padding of the theme alone. */
+html:has(.bx-basket-fixed) { scroll-padding-bottom: var(--bx-basket-fixed-reserve, 0px); }
+
+@media (max-width: 767px) {
+	html.bx-basket-fixed-reserved body:has(.bx-basket-fixed) { padding-bottom: var(--bx-basket-fixed-reserve); }
+}
+
+.bx-basket-fixed .basket-line-block { margin-left: 10px; }
+
+.bx-basket-item-list {
+	position: relative;
+	overflow: hidden;
+	padding-bottom: 20px;
+	border-top: 1px solid #f7f7f7;
+}
+
+.bx-opener .bx-basket-item-list { padding-bottom: 75px; }
+
+.bx-max-height .bx-basket-item-list {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+
+.bx-closed .bx-basket-item-list {
+	overflow: hidden;
+	height: 20px;
+}
+
+.bx-basket-item-list-action {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 120;
+	padding: 3px 0;
+	height: 20px;
+	background: #f7f7f7;
+	color: #4f4f4f;
+	vertical-align: middle;
+	text-align: center;
+	font-size: 12px;
+	line-height: 14px;
+	cursor: pointer;
+}
+
+.bx-basket-item-list-button-container {
+	position: absolute;
+	right: 0;
+	bottom: 20px;
+	left: 0;
+	padding: 10px 0;
+	border-top: 1px solid #f7f7f7;
+	background: #fff;
+	text-align: center;
+}
+
+.bx-basket-item-list-container {
+	overflow-y: auto;
+	max-height: 100%
+}
+
+.bx-basket-item-list-item {
+	position: relative;
+	margin-bottom: 15px;
+	padding-top: 15px;
+	padding-right: 10px;
+	padding-left: 10px;
+	border-bottom: 1px solid #f7f7f7;
+}
+
+.bx-basket-item-list-container .bx-basket-item-list-item:last-child {
+	margin-bottom: 0;
+	border-bottom: none;
+}
+
+.bx-basket-item-list-item-status {
+	margin: 0 10px 20px;
+	padding: 3px;
+	border-radius: 3px;
+	background: #ebebeb;
+	text-align: center;
+	white-space: normal;
+	font-weight: bold;
+	font-size: 12px;
+	line-height: 16px;
+}
+
+.bx-basket-item-list-item-img {
+	position: relative;
+	padding-bottom: 5px;
+	text-align: center;
+}
+
+.bx-basket-item-list-item-img img {
+	max-width: 90px;
+	height: auto;
+	border: 1px solid #e6e6e6;
+}
+
+.bx-basket-item-list-item-name { padding-bottom: 5px; }
+
+.bx-basket-item-list-item-name a {
+	font-size: 13px;
+	line-height: 16px;
+}
+
+.bx-basket-item-list-item-remove {
+	position: absolute;
+	top: -7px;
+	right: 10px;
+	width: 20px;
+	height: 20px;
+	opacity: .5;
+	cursor: pointer;
+	transition: 250ms linear all;
+}
+
+.bx-basket-item-list-item-remove:after,
+.bx-basket-item-list-item-remove:before {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: block;
+	width: 10px;
+	height: 2px;
+	border-radius: 1px;
+	background-color: #333;
+	content: '';
+	transform: translate(-50%, -50%);
+}
+
+.bx-basket-item-list-item-remove:after {
+	-webkit-transform: translate(-50%, -50%) rotate(45deg);
+	-moz-transform: translate(-50%, -50%) rotate(45deg);
+	-ms-transform: translate(-50%, -50%) rotate(45deg);
+	-o-transform: translate(-50%, -50%) rotate(45deg);
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.bx-basket-item-list-item-remove:before {
+	-webkit-transform: translate(-50%, -50%) rotate(135deg);
+	-moz-transform: translate(-50%, -50%) rotate(135deg);
+	-ms-transform: translate(-50%, -50%) rotate(135deg);
+	-o-transform: translate(-50%, -50%) rotate(135deg);
+	transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.bx-basket-item-list-item-remove:hover { opacity: .7; }
+
+.bx-basket-item-list-item-price-block {
+	padding-bottom: 5px;
+	font-size: 12px;
+}
+
+.bx-basket-item-list-item-price {
+	display: inline-block;
+	margin-right: 5px;
+}
+
+.bx-basket-item-list-item-price-old {
+	display: inline-block;
+	margin-right: 5px;
+	color: #b0b0b0;
+	text-decoration: line-through
+}
+
+.bx_cart_login_top .basket-line { line-height: 1.44em; }
+
+/*region Focus ring*/
+/* One dark band outside the box of the control, drawn on the focus tokens of the design system,
+   the same as on the page of the cart. The values the tokens hold on a light surface stand in the
+   `var()` as fallbacks, and the extension carrying them is not asked for: it weighs 177 KB, three
+   variables is all this file takes from it, and the line stands in the header of every page of the
+   store and not on the page of the cart alone. The weight of 0,3,1 is what it takes: the floor of the
+   landing store draws its band inside the box and hangs a halo outside it
+   (`landing24/template_styles.css:212-224`, 0,1,1 for a link and 0,2,1 for a control of a block),
+   and that file goes into the head after this one; the `a { outline: none }` of the theme
+   (`landing24/theme.css:30-33`) is left behind as well. The halo of the floor is a `box-shadow`,
+   hence the stop on it here. The light gap of `--ui-color-base-8` that the cart line of
+   `store_v3` lays under its ring (`store_v3/style.css:28`) has nothing to answer for: every
+   surface this line stands on is light - the floating container of this file is white, and so is
+   the header section of both shipped storefronts. The scope ends at the block of the line, so
+   the list of products, which no shipped call turns on, keeps the look it has. */
+.basket-line .basket-line-block a:focus-visible,
+.basket-line .basket-line-block button:focus-visible,
+.basket-line .basket-line-block [tabindex]:not([tabindex="-1"]):focus-visible {
+	outline: var(--ui-focus-outline-width, 2px) solid var(--ui-color-base-1, #333333);
+	outline-offset: var(--ui-focus-outline-offset, 2px);
+	box-shadow: none;
+}
+/*endregion*/

@@ -1,0 +1,25 @@
+<?php
+$MESS['BIZPROC_TEMPLATE_JOURNAL_ACTIVITY_MISSING'] = 'Not in the current template version';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_ACTIVITY'] = 'Action';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_COUNT'] = 'Number of entries';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_FIRST'] = 'First record';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_LAST'] = 'Last record';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_MODIFIED'] = 'Date';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_NOTE'] = 'Text';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_PROCESS'] = 'Workflow';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_PROCESS_COUNT'] = 'Workflows';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_TYPE'] = 'Record type';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_0'] = '#COUNT# day';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_1'] = '#COUNT# days';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_2'] = '#COUNT# days';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_NOTE_EMPTY'] = 'No text';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_REFRESH'] = 'Refresh';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NOT_SAMPLED'] = 'The log is read only on request. To collect statistics, click "Search" in the filter.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NO_SELECTION'] = 'Select a template in the filter to view the log.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NO_TEMPLATE'] = 'Template with ID #ID# was not found. Select another template in the filter.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_TITLE'] = 'Template log';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_NOT_CACHED'] = 'The selection is too large and was not saved, so the log is read again each time you page through the list or select a group. Narrow down the period, record type or action.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_PERIOD_BEYOND_CLEANUP'] = 'Log records are kept for #PERIOD#. No earlier records are available.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_PERIOD_CLAMPED'] = 'The period has been shortened to #PERIOD#, the maximum allowed range.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_TRUNCATED'] = 'Not all workflows for the period are included. Statistics are based on the latest workflows: #COUNT#. The earliest of them was started on #DATE#.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_TYPE_SKIPPED'] = '"#TYPE#" records are not saved to the log because this record type is disabled in the workflow settings.';

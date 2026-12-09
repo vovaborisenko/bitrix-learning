@@ -1,0 +1,4 @@
+<?php
+$MESS['CATALOG_CONTRACTOR_LIST_CREATE_SLIDER_ARIA'] = 'Жаңа жеткізуші';
+$MESS['CATALOG_CONTRACTOR_LIST_EDIT_SLIDER_ARIA'] = 'Жеткізуші карточкасы';
+$MESS["CATALOG_CONTRACTOR_LIST_TITLE"] = "Жеткізушілер";

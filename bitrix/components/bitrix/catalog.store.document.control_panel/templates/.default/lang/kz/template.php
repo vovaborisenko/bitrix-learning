@@ -1,0 +1,3 @@
+<?php
+$MESS['CATALOG_STORE_DOCUMENTS_CONTROL_PANEL_NAV_ARIA'] = 'Қойма есебі бөлімдері';
+$MESS["STORE_DOCUMENTS_CONTROL_PANEL_TITLE"] = "Қойма есебі";

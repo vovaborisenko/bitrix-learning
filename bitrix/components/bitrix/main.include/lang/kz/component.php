@@ -1,0 +1,19 @@
+<?php
+$MESS["MAIN_INCLUDE_AREA_ADD_file"] = "Қосылатын аймақ файлын жасау";
+$MESS["MAIN_INCLUDE_AREA_ADD_file_NOEDITOR"] = "PHP ретінде қосылатын аймақ файлын жасау";
+$MESS["MAIN_INCLUDE_AREA_ADD_page"] = "Ағымдағы бет үшін қосылатын аймағын қосу";
+$MESS["MAIN_INCLUDE_AREA_ADD_page_NOEDITOR"] = "Ағымдағы бетке PHP ретінде қосылатын аймақты қосу";
+$MESS["MAIN_INCLUDE_AREA_ADD_sect"] = "Ағымдағы бөлімнің қосылатын аймағын қосу";
+$MESS["MAIN_INCLUDE_AREA_ADD_sect_NOEDITOR"] = "Ағымдағы бөлімнің қосылатын аймағын PHP ретінде қосу";
+$MESS["MAIN_INCLUDE_AREA_EDIT_file"] = "Қосылатын аймақ файлын өңдеу";
+$MESS["MAIN_INCLUDE_AREA_EDIT_file_NOEDITOR"] = "Қосылатын аймақ файлын PHP ретінде өңдеу";
+$MESS["MAIN_INCLUDE_AREA_EDIT_page"] = "Ағымдағы беттің қосылатын аймағын өңдеу";
+$MESS["MAIN_INCLUDE_AREA_EDIT_page_NOEDITOR"] = "Ағымдағы беттің қосылатын аймағын PHP ретінде өңдеу";
+$MESS["MAIN_INCLUDE_AREA_EDIT_sect"] = "Қосылатын бөлім аймағын өңдеу";
+$MESS["MAIN_INCLUDE_AREA_EDIT_sect_NOEDITOR"] = "Қосылатын бөлім аймағын PHP ретінде өңдеу";
+$MESS["main_comp_include_add"] = "Қосу";
+$MESS["main_comp_include_add1"] = "Аймақты қосу";
+$MESS["main_comp_include_add1_php"] = "Аймақты PHP ретінде қосу";
+$MESS["main_comp_include_add_php"] = "PHP ретінде қосу";
+$MESS["main_comp_include_edit"] = "Аймақты өзгерту";
+$MESS["main_comp_include_edit_php"] = "Аймақты PHP ретінде өзгерту";

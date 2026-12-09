@@ -1,0 +1,23 @@
+<?php
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_CONTROL"] = "Процестерді кез келген жерден басқарыңыз";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_DO_PROCESS"] = "Кез келген процестерді телефонда орындаңыз";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_REACT"] = "Пікірлерге бірден жауап беріңіз";
+$MESS["BIZPROC_USER_PROCESSES_POPUP_PUSH_TITLE"] = "Процестерді мобильді қосымшада басқарыңыз";
+$MESS["BIZPROC_USER_PROCESSES_START_COUNTER"] = "Сіз [bold]#COUNTER#[/bold] іске қостыңыз";
+$MESS["BIZPROC_USER_PROCESSES_START_GRID_ARIA_LABEL"] = "Іске қосуға арналған процестер";
+$MESS["BIZPROC_USER_PROCESSES_START_GRID_UPDATED"] = "Тізім жаңартылды";
+$MESS["BIZPROC_USER_PROCESSES_START_PINNED"] = "Бекітілді";
+$MESS["BIZPROC_USER_PROCESSES_START_PIN_COLUMN_LABEL"] = "Бекіту";
+$MESS["BIZPROC_USER_PROCESSES_START_PIN_LABEL"] = "Процесті бекіту";
+$MESS["BIZPROC_USER_PROCESSES_START_ROW_ACTIONS_LABEL"] = "Әрекеттер";
+$MESS["BIZPROC_USER_PROCESSES_START_TEMPLATE_MODULE_ERROR"] = "Бұл модульде бизнес-процесс үлгісін қосу және өңдеуге қолдау көрсетілмейді. Басшыңызға немесе Битрикс24 әкімшісіне хабарласыңыз";
+$MESS["BIZPROC_USER_PROCESSES_START_TEMPLATE_RIGHTS_ERROR"] = "Бизнес-процестердің үлгілерін қосуға және өңдеуге құқықтар жеткіліксіз. Басшыңызға немесе Битрикс24 әкімшісіне хабарласыңыз";
+$MESS["BIZPROC_USER_PROCESSES_START_TEMPLATE_ROW_ACTION_DOCUMENT"] = "Құжат";
+$MESS['BIZPROC_USER_PROCESSES_START_TEMPLATE_STARTED'] = 'Процесс іске қосылды';
+$MESS["BIZPROC_USER_PROCESSES_START_UNPINNED"] = "Бекітуден шығарылды";
+$MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_COMMENT"] = "Пікірлер";
+$MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_LABEL"] = "Тапсырмалар:";
+$MESS["BIZPROC_USER_PROCESSES_TEMPLATE_COUNTERS_TASK"] = "Орындауды талап етеді";
+$MESS["BIZPROC_USER_PROCESSES_TEMPLATE_DESCRIPTION_MORE"] = "тағы";
+$MESS["BIZPROC_USER_PROCESSES_TEMPLATE_TASKS_LABEL"] = "тағы #COUNT#";
+$MESS["BIZPROC_USER_PROCESSES_TEMPLATE_TASK_TOUCHED"] = "\"#TASK_NAME#\" тапсырмасы орындалды";

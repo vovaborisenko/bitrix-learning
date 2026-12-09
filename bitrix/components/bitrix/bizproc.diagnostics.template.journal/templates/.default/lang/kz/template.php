@@ -1,0 +1,25 @@
+<?php
+$MESS['BIZPROC_TEMPLATE_JOURNAL_ACTIVITY_MISSING'] = 'Үлгінің қазіргі нұсқасында жоқ';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_ACTIVITY'] = 'Әрекет';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_COUNT'] = 'Жазбалар саны';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_FIRST'] = 'Бірінші жазба';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_LAST'] = 'Соңғы жазба';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_MODIFIED'] = 'Күні';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_NOTE'] = 'Мәтін';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_PROCESS'] = 'Бизнес-процесс';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_PROCESS_COUNT'] = 'Процестер саны';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_TYPE'] = 'Жазба түрі';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_0'] = '#COUNT# күн';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_1'] = '#COUNT# күн';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_2'] = '#COUNT# күн';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_NOTE_EMPTY'] = 'Мәтінсіз';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_REFRESH'] = 'Жаңарту';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NOT_SAMPLED'] = 'Журнал тек сұраныс бойынша оқылады. Статистиканы жинау үшін сүзгіде "Табу" түймесін басыңыз.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NO_SELECTION'] = 'Журналды көру үшін сүзгіде үлгіні таңдаңыз';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NO_TEMPLATE'] = 'ID-сі #ID# болатын үлгі табылмады. Сүзгіде басқа үлгіні таңдаңыз';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_TITLE'] = 'Үлгі журналы';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_NOT_CACHED'] = 'Іріктеме тым үлкен және сақталмады: тізімді парақтағанда және топты таңдағанда журнал қайта оқылады. Кезеңді, жазба түрін немесе әрекетті тарылтыңыз';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_PERIOD_BEYOND_CLEANUP'] = 'Журнал жазбалары #PERIOD# сақталады. Ертерек жазбалар жоқ';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_PERIOD_CLAMPED'] = 'Кезең қысқартылды: іріктеу шегі — #PERIOD#';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_TRUNCATED'] = 'Іріктеуге кезеңдегі барлық процестер кірмеді. Статистика соңғы #COUNT# процесс бойынша жиналды. Олардың ең ертесі #DATE# іске қосылған';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_TYPE_SKIPPED'] = '«#TYPE#» түріндегі жазбалар журналға сақталмайды: бұл түр бизнес-процесстер баптауларында өшірілген';

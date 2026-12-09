@@ -1,0 +1,25 @@
+<?php
+$MESS['BIZPROC_TEMPLATE_JOURNAL_ACTIVITY_MISSING'] = 'Nicht in der aktuellen Vorlagenversion';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_ACTIVITY'] = 'Aktion';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_COUNT'] = 'Anzahl der Einträge';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_FIRST'] = 'Erster Eintrag';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_LAST'] = 'Letzter Eintrag';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_MODIFIED'] = 'Datum';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_NOTE'] = 'Text';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_PROCESS'] = 'Workflow';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_PROCESS_COUNT'] = 'Anzahl Workflows';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_COLUMN_TYPE'] = 'Eintragstyp';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_0'] = '#COUNT# Tag';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_1'] = '#COUNT# Tage';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_DAYS_PLURAL_2'] = '#COUNT# Tage';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_NOTE_EMPTY'] = 'Kein Text';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_REFRESH'] = 'Aktualisieren';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NOT_SAMPLED'] = 'Das Protokoll wird nur auf Anfrage gelesen. Um Statistiken zu erfassen, klicken Sie im Filter auf "Suchen".';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NO_SELECTION'] = 'Wählen Sie im Filter eine Vorlage aus, um das Protokoll anzuzeigen.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_STATE_NO_TEMPLATE'] = 'Die Vorlage mit der ID #ID# wurde nicht gefunden. Wählen Sie im Filter eine andere Vorlage aus.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_TITLE'] = 'Vorlagenprotokoll';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_NOT_CACHED'] = 'Die Auswahl ist zu groß und wurde nicht gespeichert. Beim Blättern in der Liste und bei der Auswahl einer Gruppe wird das Protokoll deshalb erneut gelesen. Grenzen Sie den Zeitraum, den Eintragstyp oder die Aktion ein.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_PERIOD_BEYOND_CLEANUP'] = 'Protokolleinträge werden #PERIOD# lang aufbewahrt. Frühere Einträge sind nicht verfügbar.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_PERIOD_CLAMPED'] = 'Der Zeitraum wurde auf #PERIOD# verkürzt. Das ist das zulässige Maximum.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_TRUNCATED'] = 'Nicht alle Workflows des Zeitraums wurden berücksichtigt. Die Statistik basiert auf den letzten Workflows: #COUNT#. Der früheste davon wurde am #DATE# gestartet.';
+$MESS['BIZPROC_TEMPLATE_JOURNAL_WARNING_TYPE_SKIPPED'] = 'Einträge vom Typ "#TYPE#" werden nicht im Protokoll gespeichert, weil dieser Typ in den Workflow-Einstellungen deaktiviert ist.';

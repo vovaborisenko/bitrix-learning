@@ -1,0 +1,33 @@
+<?php
+$MESS["BPWFI_SLIDER_ARGUMENT_NULL"] = "Das Feld '#PARAM#' ist erforderlich.";
+$MESS['BPWFI_SLIDER_AUTO_APPROVED'] = 'Automatisch genehmigt';
+$MESS['BPWFI_SLIDER_AUTO_REJECTED'] = 'Automatisch abgelehnt';
+$MESS["BPWFI_SLIDER_BANNER_BODY"] = "Sie können Ihre Kommentare schreiben und den Workflow mit den Teilnehmern diskutieren.";
+$MESS["BPWFI_SLIDER_BANNER_TITLE"] = "Es gibt keine Kommentare zu diesem Workflow";
+$MESS["BPWFI_SLIDER_BUTTON_DELEGATE"] = "Delegieren";
+$MESS["BPWFI_SLIDER_CONFIRM_ACCEPT"] = "Ja";
+$MESS["BPWFI_SLIDER_CONFIRM_CANCEL"] = "Nein";
+$MESS["BPWFI_SLIDER_CONFIRM_DESCRIPTION"] = "Möchten Sie die Änderungen abbrechen, die Sie im Workflow vorgenommen haben? Die Werte, die Sie dabei in die Feldern eingegeben haben, gehen verloren.";
+$MESS["BPWFI_SLIDER_CONFIRM_TITLE"] = "Workflow-Änderungen abbrechen";
+$MESS["BPWFI_SLIDER_DECISIONS_BUSY"] = 'Datei wird hochgeladen. Sie können die Aufgabe noch nicht senden oder delegieren.';
+$MESS["BPWFI_SLIDER_DECISIONS_READY"] = 'Datei wurde hochgeladen. Jetzt können Sie die Aufgabe senden oder delegieren.';
+$MESS["BPWFI_SLIDER_DESCRIPTION"] = "Beschreibung";
+$MESS["BPWFI_SLIDER_DISCUSSION_COMMENTS_COUNT"] = "Kommentare: #COMMENTS_COUNT#";
+$MESS["BPWFI_SLIDER_DISCUSSION_TITLE"] = "Workflow diskutieren";
+$MESS["BPWFI_SLIDER_DISCUSSION_ZERO_COMMENTS_COUNT"] = "Es gibt keine Kommentare zu diesem Workflow.";
+$MESS["BPWFI_SLIDER_DOCUMENT"] = "Workflow-Element";
+$MESS["BPWFI_SLIDER_FIELDS_TITLE"] = "Aufgabenparameter (erforderlich)";
+$MESS['BPWFI_SLIDER_FILE_CONTROL_ERROR'] = 'Das Dateifeld konnte nicht angezeigt werden. Bitte aktualisieren Sie die Seite.';
+$MESS["BPWFI_SLIDER_MODIFIED"] = "Zuletzt aktualisiert";
+$MESS["BPWFI_SLIDER_NAME"] = "Name";
+$MESS["BPWFI_SLIDER_NOT_MY_PROCESS"] = "Sie zeigen den Workflow von #USER# an.";
+$MESS["BPWFI_SLIDER_NOT_MY_TASK"] = "Sie zeigen eine Aufgabe von #USER# an";
+$MESS["BPWFI_SLIDER_PROCESS"] = "Workflow";
+$MESS['BPWFI_SLIDER_RESULT'] = 'Ergebnis';
+$MESS["BPWFI_SLIDER_STATUS"] = "Status";
+$MESS["BPWFI_SLIDER_TABS_NAV_LABEL"] = "Formularbereiche";
+$MESS["BPWFI_SLIDER_TASK"] = "Aufgabe";
+$MESS["BPWFI_SLIDER_TIMELINE_MSGVER_1"] = "Protokoll";
+$MESS["BPWFI_SLIDER_TYPE"] = "Workflow-Typ";
+
+$MESS["BPWFI_SLIDER_ARGUMENT_INVALID_FORMAT"] = 'Prüfen Sie das Format des Werts.';

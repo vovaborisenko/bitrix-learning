@@ -1,0 +1,78 @@
+<svg width="11" height="8" viewBox="0 0 11 8" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>Shape</title>
+<desc>Created using Figma</desc>
+<g id="Canvas" transform="translate(-7045 765)">
+<rect x="7045" y="-765" width="11" height="8" fill="#FFFFFF"/>
+<clipPath id="clip-0" clip-rule="evenodd">
+<path d="M 6190 -1262L 7487 -1262L 7487 -210L 6190 -210L 6190 -1262Z" fill="#FFFFFF"/>
+</clipPath>
+<g id="04-2_&#208;&#159;&#209;&#128;&#208;&#190;&#209;&#129;&#208;&#188;&#208;&#190;&#209;&#130;&#209;&#128; &#208;&#183;&#208;&#176;&#208;&#180;&#208;&#176;&#209;&#135;&#208;&#184;" clip-path="url(#clip-0)">
+<path d="M 6190 -1262L 7487 -1262L 7487 -210L 6190 -210L 6190 -1262Z" fill="#EBF1F4"/>
+<g id="bg">
+<g id="bg">
+<use xlink:href="#path0_fill" transform="translate(6190 -1262)" fill="#484E8E"/>
+<use xlink:href="#path0_fill" transform="translate(6190 -1262)" fill="url(#paint1_linear)"/>
+</g>
+</g>
+<g id="main grey" opacity="0.564934" filter="url(#filter0_d)">
+<use xlink:href="#path2_fill" transform="translate(6190 -1262)" fill="#000000" fill-opacity="0.798573"/>
+</g>
+<g id="main grey copy" filter="url(#filter1_d)">
+<use xlink:href="#path3_fill" transform="translate(6425 -1262)" fill="#EBF1F4"/>
+</g>
+<g id="white main">
+<use xlink:href="#path4_fill" transform="translate(6445 -1187)" fill="#FFFFFF"/>
+</g>
+<g id="Group 46">
+<g id="Rectangle 13 Copy 14">
+<use xlink:href="#path5_fill" transform="translate(6465 -784)" fill="#FFFEEF"/>
+</g>
+</g>
+<g id="Rectangle 9 Copy">
+<g id="Rectangle 9 Copy" opacity="0.210541">
+<mask id="mask0_outline_ins">
+<use xlink:href="#path6_fill" fill="white" transform="translate(7037 -771)"/>
+</mask>
+<g mask="url(#mask0_outline_ins)">
+<use xlink:href="#path7_stroke_2x" transform="translate(7037 -771)" fill="#979797"/>
+</g>
+</g>
+<g id="Shape" opacity="0.5">
+<use xlink:href="#path8_fill" transform="translate(7045 -765)" fill="#525C69"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d" filterUnits="userSpaceOnUse" x="6184" y="-1267" width="1244" height="2146" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 255 0"/>
+<feOffset dx="-1" dy="0"/>
+<feGaussianBlur stdDeviation="2.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2119 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+</filter>
+<filter id="filter1_d" filterUnits="userSpaceOnUse" x="6410" y="-1267" width="1014" height="1376" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 255 0"/>
+<feOffset dx="-10" dy="0"/>
+<feGaussianBlur stdDeviation="2.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.109913 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+</filter>
+<linearGradient id="paint1_linear" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0 3830 -1297 0 648.5 0)">
+<stop offset="0" stop-color="#27698B"/>
+<stop offset="1" stop-color="#000000" stop-opacity="0.393512"/>
+</linearGradient>
+<path id="path0_fill" fill-rule="evenodd" d="M 0 0L 1297 0L 1297 3830L 0 3830L 0 0Z"/>
+<path id="path2_fill" fill-rule="evenodd" d="M 0 0L 1234 0L 1234 2136L 0 2136L 0 0Z"/>
+<path id="path3_fill" fill-rule="evenodd" d="M 0 0L 999 0L 999 1366L 0 1366L 0 0Z"/>
+<path id="path4_fill" fill-rule="evenodd" d="M 0 0L 669 0L 669 757L 0 757L 0 0Z"/>
+<path id="path5_fill" fill-rule="evenodd" d="M 3.77941e-13 1C 3.79001e-13 0.44772 0.447715 3.24346e-17 1 7.24447e-17L 628 4.54953e-14C 628.552 4.55353e-14 629 0.447715 629 1L 629 198C 629 198.552 628.552 199 628 199L 1.00001 199C 0.447721 199 -1.0594e-15 198.552 1.48989e-19 198L 3.77941e-13 1Z"/>
+<path id="path6_fill" fill-rule="evenodd" d="M 0 10C 0 4.47715 4.47715 1.77636e-15 10 1.77636e-15L 35 1.77636e-15C 40.5228 1.77636e-15 45 4.47715 45 10L 45 10C 45 15.5228 40.5228 20 35 20L 10 20C 4.47715 20 0 15.5228 0 10L 0 10Z"/>
+<path id="path7_stroke_2x" d="M 10 1L 35 1L 35 -1L 10 -1L 10 1ZM 35 19L 10 19L 10 21L 35 21L 35 19ZM 10 19C 5.02944 19 1 14.9706 1 10L -1 10C -1 16.0751 3.92487 21 10 21L 10 19ZM 44 10C 44 14.9706 39.9706 19 35 19L 35 21C 41.0751 21 46 16.0751 46 10L 44 10ZM 35 1C 39.9706 1 44 5.02944 44 10L 46 10C 46 3.92487 41.0751 -1 35 -1L 35 1ZM 10 -1C 3.92487 -1 -1 3.92487 -1 10L 1 10C 1 5.02944 5.02944 1 10 1L 10 -1Z"/>
+<path id="path8_fill" fill-rule="evenodd" d="M 0.363237 0.74869C 0.661581 0.929655 4.79269 3.43393 4.94645 3.52717C 5.10033 3.62041 5.29955 3.66538 5.50024 3.66538C 5.70105 3.66538 5.90003 3.62041 6.05402 3.52717C 6.20778 3.43393 10.3389 0.929793 10.6371 0.74869C 10.9357 0.567862 11.2183 0 10.6699 0L 0.330604 0C -0.217441 0 0.0646481 0.567862 0.363237 0.74869L 0.363237 0.74869ZM 10.7634 2.12797C 10.4245 2.32756 6.26132 4.78453 6.05379 4.90646C 5.84613 5.0288 5.70069 5.04466 5.5 5.04466C 5.29931 5.04466 5.15387 5.0288 4.94621 4.90646C 4.73868 4.78453 0.575789 2.32756 0.236623 2.12797C -0.00207717 1.9877 6.08366e-07 2.15225 6.08366e-07 2.27942C 6.08366e-07 2.4066 6.08366e-07 7.33859 6.08366e-07 7.33859C 6.08366e-07 7.6277 0.341245 7.99997 0.606101 7.99997L 10.3939 7.99997C 10.6588 7.99997 11 7.6277 11 7.33859C 11 7.33859 11 2.4066 11 2.27942C 11 2.15225 11.0024 1.9877 10.7634 2.12797L 10.7634 2.12797Z"/>
+</defs>
+</svg>

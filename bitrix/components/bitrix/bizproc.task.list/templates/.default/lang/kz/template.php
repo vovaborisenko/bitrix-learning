@@ -1,0 +1,19 @@
+<?php
+$MESS["BPATL_A11Y_COMMENTS_LABEL"] = "Пікірлер: #COUNT#";
+$MESS["BPATL_A11Y_DELEGATE_TO_LABEL"] = "Кімге тапсыру керек";
+$MESS["BPATL_A11Y_GRID_UPDATED"] = "Тізім жаңартылды";
+$MESS["BPATL_A11Y_PROCESS_FACES_LABEL"] = "Процесс қатысушылары";
+$MESS["BPATL_A11Y_ROW_ACTIONS_LABEL"] = "Әрекеттер";
+$MESS["BPATL_CURRENT_TASKS"] = "Ағымдағы тапсырмалар";
+$MESS["BPATL_DESCRIPTION"] = "Сипаттама";
+$MESS["BPATL_DOCUMENT"] = "Құжат";
+$MESS["BPATL_DOCUMENT_TITLE"] = "Құжатты қарау";
+$MESS["BPATL_EMPTY"] = "Тапсырмалар тізімі бос.";
+$MESS["BPATL_FINISHED_TASKS"] = "Тапсырмалар мұрағаты";
+$MESS["BPATL_GROUP_ACTION_DELEGATE"] = "Өкілеттік беру";
+$MESS["BPATL_GROUP_ACTION_NO"] = "Қабылдамау";
+$MESS["BPATL_GROUP_ACTION_OK"] = "Орындау";
+$MESS["BPATL_GROUP_ACTION_YES"] = "Бекіту";
+$MESS["BPATL_MODIFIED"] = "Өзгертілді";
+$MESS["BPATL_NAME"] = "Атауы";
+$MESS["BPWC_WLCT_TOTAL"] = "Барлығы";

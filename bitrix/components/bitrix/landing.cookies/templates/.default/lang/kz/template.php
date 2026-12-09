@@ -1,0 +1,22 @@
+<?php
+$MESS["LANDING_TPL_COOKIES_ACCEPT"] = "Барлығын қабылдау";
+$MESS["LANDING_TPL_COOKIES_ACCEPT_MODIFIED"] = "Сақтау және қабылдау";
+$MESS["LANDING_TPL_COOKIES_AGREEMENTS_ERROR"] = "Cookie файлдарының баптауларын жүктеу мүмкін болмады. Кейінірек қайталап көріңіз.";
+$MESS["LANDING_TPL_COOKIES_AGREEMENTS_HEADER"] = "Cookie файлдарының баптаулары";
+$MESS["LANDING_TPL_COOKIES_AGREEMENTS_LABEL"] = "Деректерді өңдеу мақсаттары және біздің сайттарда пайдаланатын жеткізушілер туралы толық ақпарат";
+$MESS["LANDING_TPL_COOKIES_AGREEMENTS_READY"] = "Cookie файлдарының баптаулары жүктелді.";
+$MESS["LANDING_TPL_COOKIES_ANALYTIC_AGREEMENTS"] = "Аналитикалық Cookie файлдары";
+$MESS["LANDING_TPL_COOKIES_BAR_ARIA_LABEL"] = "Cookie файлдарын пайдалануға келісім";
+$MESS["LANDING_TPL_COOKIES_CLOSE_ARIA_LABEL"] = "Жабу";
+$MESS["LANDING_TPL_COOKIES_DECLINE"] = "Барлығынан бас тарту";
+$MESS["LANDING_TPL_COOKIES_DECLINE_MODIFIED"] = "Болдырмау";
+$MESS["LANDING_TPL_COOKIES_DETAIL"] = "Толығырақ";
+$MESS["LANDING_TPL_COOKIES_DETAIL_LINK"] = "Біздің Cookie саясатымыз туралы толығырақ.";
+$MESS["LANDING_TPL_COOKIES_HEADER"] = "Cookie файлдары";
+$MESS["LANDING_TPL_COOKIES_NOTICE_ARIA_LABEL"] = "#LABEL# баптаулары";
+$MESS["LANDING_TPL_COOKIES_OPT"] = "Баптау";
+$MESS["LANDING_TPL_COOKIES_OTHER_AGREEMENTS"] = "Басқа Cookie файлдары";
+$MESS["LANDING_TPL_COOKIES_SWITCHER_OFF"] = "Барлығын өшіру";
+$MESS["LANDING_TPL_COOKIES_SWITCHER_ON"] = "Барлығын қосу";
+$MESS["LANDING_TPL_COOKIES_TECHNICAL_AGREEMENTS"] = "Техникалық Cookie файлдары";
+$MESS["LANDING_TPL_COOKIES_UNDERSTAND"] = "Түсінікті";
