@@ -75,3 +75,11 @@ Asset::getInstance()->addString('<meta name="viewport" content="width=device-wid
         ]
     ); ?>
     <h1><?php $APPLICATION->ShowTitle(false); ?></h1>
+    <?php $APPLICATION->IncludeComponent(
+        'bitrix:main.include',
+        '',
+        [
+            'AREA_FILE_SHOW' => 'sect',
+            'AREA_FILE_SUFFIX' => 'notice',
+        ]
+    ); ?>
