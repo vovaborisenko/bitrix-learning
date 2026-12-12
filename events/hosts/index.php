@@ -13,6 +13,14 @@ $APPLICATION->IncludeComponent(
         'CACHE_TIME' => 3600,
     ]
 );
+$APPLICATION->IncludeComponent(
+    'academy:event.host',
+    'compact',
+    [
+        'USER_ID' => 2,
+        'CACHE_TIME' => 3600,
+    ]
+);
 ?>
 <?php
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';

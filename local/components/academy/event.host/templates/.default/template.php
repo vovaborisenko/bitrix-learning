@@ -13,8 +13,8 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
  * @var array $arResult
  */
 ?>
-<div class="academy-event-host" id="host-<?= (int)$arParams['USER_ID'] ?>">
-    <?php if ($arResult['PHOTO_SRC'] !== ''): ?>
+<div class="academy-event-host" id="host-<?= $arParams['USER_ID'] ?>">
+    <?php if ($arParams['SHOW_PHOTO'] === 'Y' && $arResult['PHOTO_SRC'] !== ''): ?>
         <img
             class="academy-event-host__photo"
             src="<?= HtmlFilter::encode($arResult['PHOTO_SRC']) ?>"

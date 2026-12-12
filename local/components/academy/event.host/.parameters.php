@@ -14,6 +14,12 @@ $arComponentParameters = [
             'NAME' => Loc::getMessage('ACADEMY_EVENT_HOST_PARAM_USER_ID'),
             'TYPE' => 'STRING',
         ],
+        'SHOW_PHOTO' => [
+            'PARENT' => 'VISUAL',
+            'NAME' => Loc::getMessage('ACADEMY_EVENT_HOST_PARAM_SHOW_PHOTO'),
+            'TYPE' => 'CHECKBOX',
+            'DEFAULT' => 'Y',
+        ],
         'SHOW_POSITION' => [
             'PARENT' => 'VISUAL',
             'NAME' => Loc::getMessage('ACADEMY_EVENT_HOST_PARAM_SHOW_POSITION'),

@@ -12,6 +12,7 @@ class AcademyEventHostComponent extends CBitrixComponent
     public function onPrepareComponentParams($arParams)
     {
         $arParams['USER_ID'] = (int)($arParams['USER_ID'] ?? 0);
+        $arParams['SHOW_PHOTO'] = ($arParams['SHOW_PHOTO'] ?? 'Y') === 'N' ? 'N' : 'Y';
         $arParams['SHOW_POSITION'] = ($arParams['SHOW_POSITION'] ?? 'Y') === 'N' ? 'N' : 'Y';
         $arParams['CACHE_TIME'] = (int)($arParams['CACHE_TIME'] ?? 3600);
 
