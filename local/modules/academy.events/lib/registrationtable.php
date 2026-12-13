@@ -4,7 +4,10 @@ namespace Academy\Events;
 
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\ORM\Data\DataManager;
+use Bitrix\Main\ORM\Event;
+use Bitrix\Main\ORM\EventResult;
 use Bitrix\Main\ORM\Fields\DatetimeField;
+use Bitrix\Main\ORM\Fields\FieldError;
 use Bitrix\Main\ORM\Fields\EnumField;
 use Bitrix\Main\ORM\Fields\IntegerField;
 use Bitrix\Main\ORM\Fields\StringField;
@@ -74,5 +77,32 @@ class RegistrationTable extends DataManager
         }
 
         return Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EMAIL_INVALID');
+    }
+
+    public static function onBeforeAdd(Event $event): EventResult
+    {
+        $result = new EventResult();
+        $fields = $event->getParameter('fields');
+
+        $modified = [];
+        if (isset($fields['EMAIL']))
+        {
+            $modified['EMAIL'] = mb_strtolower(trim($fields['EMAIL']));
+        }
+        if (isset($fields['NAME']))
+        {
+            $modified['NAME'] = trim($fields['NAME']);
+        }
+        $result->modifyFields($modified);
+
+        if (isset($fields['STATUS']) && $fields['STATUS'] !== self::STATUS_NEW)
+        {
+            $result->addError(new FieldError(
+                $event->getEntity()->getField('STATUS'),
+                Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_STATUS_ON_ADD')
+            ));
+        }
+
+        return $result;
     }
 }
