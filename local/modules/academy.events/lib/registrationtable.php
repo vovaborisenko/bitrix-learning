@@ -8,6 +8,9 @@ use Bitrix\Main\ORM\Fields\DatetimeField;
 use Bitrix\Main\ORM\Fields\EnumField;
 use Bitrix\Main\ORM\Fields\IntegerField;
 use Bitrix\Main\ORM\Fields\StringField;
+use Bitrix\Main\ORM\Fields\Validators\LengthValidator;
+use Bitrix\Main\ORM\Fields\Validators\RangeValidator;
+use Bitrix\Main\Validation\Validator\EmailValidator;
 
 Loc::loadMessages(__FILE__);
 
@@ -31,19 +34,24 @@ class RegistrationTable extends DataManager
 
             (new IntegerField('EVENT_ID'))
                 ->configureRequired()
-                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EVENT_ID')),
+                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EVENT_ID'))
+                ->addValidator(new RangeValidator(1)),
 
             (new StringField('NAME'))
                 ->configureRequired()
-                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_NAME')),
+                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_NAME'))
+                ->addValidator(new LengthValidator(2, 100)),
 
             (new StringField('EMAIL'))
                 ->configureRequired()
-                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EMAIL')),
+                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EMAIL'))
+                ->addValidator(new LengthValidator(null, 255))
+                ->addValidator([static::class, 'validateEmail']),
 
             (new IntegerField('SEATS'))
                 ->configureDefaultValue(1)
-                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_SEATS')),
+                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_SEATS'))
+                ->addValidator(new RangeValidator(1, 5)),
 
             (new EnumField('STATUS'))
                 ->configureValues([self::STATUS_NEW, self::STATUS_CONFIRMED, self::STATUS_CANCELLED])
@@ -54,5 +62,17 @@ class RegistrationTable extends DataManager
                 ->configureDefaultValueNow()
                 ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_CREATED_AT')),
         ];
+    }
+
+    public static function validateEmail($value): bool|string
+    {
+        $result = (new EmailValidator(strict: true))->validate((string)$value);
+
+        if ($result->isSuccess())
+        {
+            return true;
+        }
+
+        return Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EMAIL_INVALID');
     }
 }
