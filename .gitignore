@@ -19,6 +19,7 @@
 
 # --- Зависимости ---
 /vendor/
+/local/php_interface/vendor/
 /node_modules/
 
 # --- Временные файлы и кэш ---
