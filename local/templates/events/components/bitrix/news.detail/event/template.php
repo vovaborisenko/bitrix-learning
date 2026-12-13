@@ -29,6 +29,12 @@ $templateData = [
                 <dd><?= $props[$code]['DISPLAY_VALUE'] ?></dd>
             <?php endif; ?>
         <?php endforeach; ?>
+        <?php if ($arResult['HOST']): ?>
+            <dt>Ведущий</dt>
+            <dd><a href="<?= HtmlFilter::encode($arResult['HOST']['URL']) ?>"><?= 
+              HtmlFilter::encode($arResult['HOST']['NAME']) 
+            ?></a></dd>
+        <?php endif; ?>
     </dl>
     <div class="event-card__text"><?= $arResult['DETAIL_TEXT'] ?></div>
     <p><a href="<?= $arResult['LIST_PAGE_URL'] ?>">Вся афиша</a></p>

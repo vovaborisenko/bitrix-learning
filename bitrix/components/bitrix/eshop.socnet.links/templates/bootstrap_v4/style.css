@@ -35,11 +35,11 @@
 }
 
 .bx-icon-service-tw > i {
-	background-color: #2fc6f6;
+	background-color: #121212;
 	background-image: url(images/ui-service-light-twitter.svg);
 }
 
-.bx-icon-service-gp > i {
-	background-color: #dc4e41;
-	background-image: url(images/ui-service-light-google-plus.svg);
+.bx-icon-service-max > i {
+	background-color: #8b00ff;
+	background-image: url(images/ui-service-light-max.svg);
 }
