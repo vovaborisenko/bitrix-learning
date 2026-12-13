@@ -1,3 +1,17 @@
 # Курс «Разработчик Bitrix Framework»
 
 https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&INDEX=Y
+
+**Урок 1:** развернул стенд Bitrix Framework в Docker, установил продукт через мастер и усвоил главное правило — весь свой код размещается в `/local/`, чтобы обновления не перезаписали изменения; также включил `debug` для показа ошибок при разработке.
+
+**Урок 2:** разобрал, как Bitrix обрабатывает запрос: страница состоит из пролога, рабочей области и эпилога, ядро само подключает автозагрузку, настройки, сайт и пользователя; свой код на каждой странице кладём в `/local/php_interface/init.php`, параметры запроса и cookie читаем через `Context` и `Request`, а модули подключаем через `Loader::includeModule()`.
+
+**Урок 3:** создал шаблон сайта в `/local/templates/events/` (`header.php` + `footer.php`), назначил его сайту `s1` и подключил стили/скрипты через `Asset`; заголовки и свойства страницы выводятся в шаблоне методами `Show` (отложенный вывод), а задаются на странице через `SetTitle()` / `SetPageProperty()` — так редактор может менять их без правки кода.
+
+**Урок 4:** научился описывать меню в файлах `.<тип>.menu.php` (массив `$aMenuLinks`), выводить его компонентом `bitrix:menu` с настройками `ROOT_MENU_TYPE`, `MAX_LEVEL` и кешем через `MENU_CACHE_*`, писать собственный шаблон меню с обязательным экранированием `HtmlFilter::encode()` для текста пунктов, строить хлебные крошки компонентом `bitrix:breadcrumb` (разделы из `.section.php` + свои пункты через `AddChainItem()`) и добавлять включаемые области `bitrix:main.include` в режимах `file`/`sect`/`page`, чтобы редактор менял контакты и блоки без правки шаблона.
+
+**Урок 5:** вывел афишу и карточку мероприятия стандартными компонентами `bitrix:news.list` и `bitrix:news.detail`, создав инфоблок `events` со свойствами `FORMAT`, `EVENT_DATE`, `SEATS_LIMIT`; научился настраивать компонент параметрами (сортировка, `PROPERTY_CODE`, `DETAIL_URL`, 404), подключать свой шаблон из `/local/templates/events/components/`, дорабатывать данные в `result_modifier.php` (дата через `DateTime` + `FormatDate`), выполнять код на каждом показе в `component_epilog.php` через `$templateData` и управлять кешем (`CACHE_TYPE`, `CACHE_TIME`, `CACHE_GROUPS`, `?clear_cache=Y`), а также отбирать элементы параметром `FILTER_NAME`.
+
+**Урок 6:** создал собственный компонент `academy:event.host` в `/local/components/` по структуре Bitrix (`.description.php` и `.parameters.php` — для визуального редактора, `class.php` — логика, `templates/.default/` — вывод), научился получать данные пользователя через `UserTable` в `executeComponent()` и передавать их в шаблон через `$arResult`, экранировать вывод методом `HtmlFilter::encode()` и кешировать результат парой `startResultCache()` / `includeComponentTemplate()` с отменой кеша через `abortResultCache()` при пустом результате.
+
+**Урок 7:** собрал код проекта в модуль `academy.events` в `/local/modules/`: описал установку/удаление в `install/index.php` (класс-наследник `CModule`, `DoInstall()` / `DoUninstall()` с регистрацией через `ModuleManager`), перенёс компонент в `install/components/` для копирования при установке, вынес классы в `lib/` с автозагрузкой через `Loader::includeModule()`, а настройки (например, email организатора) сохранил через `Option` с дефолтами в `default_option.php` и страницей редактирования `options.php` в админке с проверкой прав, CSRF и валидацией.
