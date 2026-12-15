@@ -109,6 +109,7 @@ class academy_events extends CModule
     public function UnInstallFiles()
     {
         Directory::deleteDirectory($_SERVER['DOCUMENT_ROOT'] . '/local/components/academy/event.host');
+        Directory::deleteDirectory($_SERVER['DOCUMENT_ROOT'] . '/local/components/academy/registration.list');
 
         return true;
     }
