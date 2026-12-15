@@ -11,37 +11,48 @@ $APPLICATION->SetTitle('Проверка заявок');
 
 Loader::requireModule('academy.events');
 
-$masterclasses = [];
-foreach (['Работа с ORM', 'Шаблоны компонентов'] as $title)
-{
-    $masterclassId = MasterclassTable::add(['TITLE' => $title])->getId();
-    $masterclasses[] = MasterclassTable::getByPrimary($masterclassId)->fetchObject();
+$registrations = RegistrationTable::getList([
+    'filter' => ['=USER_ID', CurrentUser::get()->getId()],
+    'order' => ['CREATED_AT' => 'DESC', 'ID' => 'DESC'],
+    'limit' => 2,
+]);
+
+while($registration = $registrations->fetchObject()) {
+    $registration->setStatus(RegistrationTable::STATUS_CONFIRMED);
+    $saveResult = $registration->save();
 }
 
-for ($i = 1; $i <= 7; $i++)
-{
-    $result = RegistrationTable::add([
-        'EVENT_ID' => 1,
-        'USER_ID' => CurrentUser::get()->getId(),
-        'NAME' => 'Анна Смирнова',
-        'EMAIL' => 'anna@example.com',
-        'SEATS' => 2,
-    ]);
-    if (!$result->isSuccess())
-    {
-        echo HtmlFilter::encode(implode(', ', $result->getErrorMessages()));
-        break;
-    }
+// $masterclasses = [];
+// foreach (['Работа с ORM', 'Шаблоны компонентов'] as $title)
+// {
+//     $masterclassId = MasterclassTable::add(['TITLE' => $title])->getId();
+//     $masterclasses[] = MasterclassTable::getByPrimary($masterclassId)->fetchObject();
+// }
 
-    ParticipantTable::add(['REGISTRATION_ID' => $result->getId(), 'NAME' => 'Анна Смирнова']);
-    ParticipantTable::add(['REGISTRATION_ID' => $result->getId(), 'NAME' => 'Игорь Белов']);
+// for ($i = 1; $i <= 7; $i++)
+// {
+//     $result = RegistrationTable::add([
+//         'EVENT_ID' => 1,
+//         'USER_ID' => CurrentUser::get()->getId(),
+//         'NAME' => 'Анна Смирнова',
+//         'EMAIL' => 'anna@example.com',
+//         'SEATS' => 2,
+//     ]);
+//     if (!$result->isSuccess())
+//     {
+//         echo HtmlFilter::encode(implode(', ', $result->getErrorMessages()));
+//         break;
+//     }
 
-    $registration = RegistrationTable::getByPrimary($result->getId())->fetchObject();
-    $registration->addToMasterclasses($masterclasses[$i % 2]);
-    $registration->save();
+//     ParticipantTable::add(['REGISTRATION_ID' => $result->getId(), 'NAME' => 'Анна Смирнова']);
+//     ParticipantTable::add(['REGISTRATION_ID' => $result->getId(), 'NAME' => 'Игорь Белов']);
 
-    echo 'Заявка № ' . (int)$result->getId() . '<br>';
-}
+//     $registration = RegistrationTable::getByPrimary($result->getId())->fetchObject();
+//     $registration->addToMasterclasses($masterclasses[$i % 2]);
+//     $registration->save();
+
+//     echo 'Заявка № ' . (int)$result->getId() . '<br>';
+// }
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
 ?>

@@ -14,7 +14,14 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 ?>
 <?php if (!$arResult['AUTHORIZED']): ?>
     <p>Войдите, чтобы увидеть заявки</p>
+<?php elseif (!count($arResult['REGISTRATIONS'])): ?>
+    <p>Заявок пока нет</p>
 <?php else: ?>
+    <ul>
+        <?php foreach ($arResult['STATS'] as $stat): ?>
+            <li><?= HtmlFilter::encode($stat['STATUS']) ?>: <?= (int)$stat['CNT'] ?></li>
+        <?php endforeach; ?>
+    </ul>
     <?php foreach ($arResult['REGISTRATIONS'] as $registration): ?>
         <div class="academy-registration">
             <p>

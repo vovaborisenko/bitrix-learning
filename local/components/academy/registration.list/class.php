@@ -3,7 +3,9 @@
 use Academy\Events\RegistrationTable;
 use Bitrix\Main\Engine\CurrentUser;
 use Bitrix\Main\Loader;
+use Bitrix\Main\ORM\Fields\ExpressionField;
 use Bitrix\Main\UI\PageNavigation;
+
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 {
@@ -43,6 +45,15 @@ class AcademyRegistrationListComponent extends CBitrixComponent
 
             $this->arResult['REGISTRATIONS'] = $registrations;
             $this->arResult['NAVIGATION'] = $navigation;
+
+            $stats = RegistrationTable::query()
+                ->registerRuntimeField(new ExpressionField('CNT', 'COUNT(*)'))
+                ->setSelect(['STATUS', 'CNT'])
+                ->where('USER_ID', $userId)
+                ->setGroup('STATUS')
+                ->fetchAll();
+
+            $this->arResult['STATS'] = $stats;
         }
 
         $this->includeComponentTemplate();
