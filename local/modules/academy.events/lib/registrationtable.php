@@ -11,9 +11,14 @@ use Bitrix\Main\ORM\Fields\FieldError;
 use Bitrix\Main\ORM\Fields\EnumField;
 use Bitrix\Main\ORM\Fields\IntegerField;
 use Bitrix\Main\ORM\Fields\StringField;
+use Bitrix\Main\ORM\Fields\Relations\ManyToMany;
+use Bitrix\Main\ORM\Fields\Relations\OneToMany;
+use Bitrix\Main\ORM\Fields\Relations\Reference;
 use Bitrix\Main\ORM\Fields\Validators\LengthValidator;
 use Bitrix\Main\ORM\Fields\Validators\RangeValidator;
+use Bitrix\Main\ORM\Query\Join;
 use Bitrix\Main\Validation\Validator\EmailValidator;
+use Bitrix\Main\UserTable;
 
 Loc::loadMessages(__FILE__);
 
@@ -40,6 +45,12 @@ class RegistrationTable extends DataManager
                 ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EVENT_ID'))
                 ->addValidator(new RangeValidator(1)),
 
+            (new IntegerField('USER_ID'))
+                ->configureRequired()
+                ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_USER_ID')),
+
+            (new Reference('USER', UserTable::class, Join::on('this.USER_ID', 'ref.ID'))),
+
             (new StringField('NAME'))
                 ->configureRequired()
                 ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_NAME'))
@@ -64,6 +75,11 @@ class RegistrationTable extends DataManager
             (new DatetimeField('CREATED_AT'))
                 ->configureDefaultValueNow()
                 ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_CREATED_AT')),
+
+            (new OneToMany('PARTICIPANTS', ParticipantTable::class, 'REGISTRATION')),
+
+            (new ManyToMany('MASTERCLASSES', MasterclassTable::class))
+                ->configureTableName('academy_events_registration_masterclass'),
         ];
     }
 
