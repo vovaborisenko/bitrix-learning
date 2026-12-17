@@ -2,8 +2,7 @@
 
 use Bitrix\Main\Text\HtmlFilter;
 
-if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
-{
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
     die();
 }
 
@@ -28,6 +27,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
                 Заявка № <?= (int)$registration->getId() ?>
                 <span class="events-status events-status--<?= HtmlFilter::encode(strtolower($registration->getStatus())) ?>"><?= HtmlFilter::encode($registration->getStatus()) ?></span>
             </p>
+            <p><?= HtmlFilter::encode($registration->getEvent()?->getName()) ?></p>
             <ul>
                 <?php foreach ($registration->getParticipants() as $participant): ?>
                     <li><?= HtmlFilter::encode($participant->getName()) ?></li>

@@ -6,9 +6,7 @@ use Bitrix\Main\Loader;
 use Bitrix\Main\ORM\Fields\ExpressionField;
 use Bitrix\Main\UI\PageNavigation;
 
-
-if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
-{
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
     die();
 }
 
@@ -16,16 +14,14 @@ class AcademyRegistrationListComponent extends CBitrixComponent
 {
     public function executeComponent()
     {
-        if (!Loader::includeModule('academy.events'))
-        {
+        if (!Loader::includeModule('academy.events')) {
             return;
         }
 
         $userId = (int)CurrentUser::get()->getId();
         $this->arResult['AUTHORIZED'] = $userId > 0;
 
-        if ($userId > 0)
-        {
+        if ($userId > 0) {
             $filter = ['=USER_ID' => $userId];
 
             $navigation = new PageNavigation('registrations');
@@ -41,7 +37,7 @@ class AcademyRegistrationListComponent extends CBitrixComponent
                 'offset' => $navigation->getOffset(),
                 'limit' => $navigation->getLimit(),
             ])->fetchCollection();
-            $registrations->fill(['PARTICIPANTS', 'MASTERCLASSES']);
+            $registrations->fill(['EVENT', 'PARTICIPANTS', 'MASTERCLASSES']);
 
             $this->arResult['REGISTRATIONS'] = $registrations;
             $this->arResult['NAVIGATION'] = $navigation;
