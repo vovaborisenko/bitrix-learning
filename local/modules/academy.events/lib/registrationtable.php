@@ -2,6 +2,7 @@
 
 namespace Academy\Events;
 
+use Bitrix\Iblock\Elements\ElementEventsTable;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\ORM\Data\DataManager;
 use Bitrix\Main\ORM\Event;
@@ -45,6 +46,8 @@ class RegistrationTable extends DataManager
                 ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_EVENT_ID'))
                 ->addValidator(new RangeValidator(1)),
 
+            (new Reference('EVENT', ElementEventsTable::class, Join::on('this.EVENT_ID', 'ref.ID'))),
+
             (new IntegerField('USER_ID'))
                 ->configureRequired()
                 ->configureTitle(Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_USER_ID')),
@@ -87,8 +90,7 @@ class RegistrationTable extends DataManager
     {
         $result = (new EmailValidator(strict: true))->validate((string)$value);
 
-        if ($result->isSuccess())
-        {
+        if ($result->isSuccess()) {
             return true;
         }
 
@@ -101,18 +103,15 @@ class RegistrationTable extends DataManager
         $fields = $event->getParameter('fields');
 
         $modified = [];
-        if (isset($fields['EMAIL']))
-        {
+        if (isset($fields['EMAIL'])) {
             $modified['EMAIL'] = mb_strtolower(trim($fields['EMAIL']));
         }
-        if (isset($fields['NAME']))
-        {
+        if (isset($fields['NAME'])) {
             $modified['NAME'] = trim($fields['NAME']);
         }
         $result->modifyFields($modified);
 
-        if (isset($fields['STATUS']) && $fields['STATUS'] !== self::STATUS_NEW)
-        {
+        if (isset($fields['STATUS']) && $fields['STATUS'] !== self::STATUS_NEW) {
             $result->addError(new FieldError(
                 $event->getEntity()->getField('STATUS'),
                 Loc::getMessage('ACADEMY_EVENTS_REGISTRATION_STATUS_ON_ADD')

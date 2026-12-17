@@ -2,8 +2,7 @@
 
 use Bitrix\Main\Text\HtmlFilter;
 
-if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
-{
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
     die();
 }
 
@@ -14,13 +13,21 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 ?>
 <?php if (!$arResult['AUTHORIZED']): ?>
     <p>Войдите, чтобы увидеть заявки</p>
+<?php elseif (!count($arResult['REGISTRATIONS'])): ?>
+    <p>Заявок пока нет</p>
 <?php else: ?>
+    <ul>
+        <?php foreach ($arResult['STATS'] as $stat): ?>
+            <li><?= HtmlFilter::encode($stat['STATUS']) ?>: <?= (int)$stat['CNT'] ?></li>
+        <?php endforeach; ?>
+    </ul>
     <?php foreach ($arResult['REGISTRATIONS'] as $registration): ?>
         <div class="academy-registration">
             <p>
                 Заявка № <?= (int)$registration->getId() ?>
                 <span class="events-status events-status--<?= HtmlFilter::encode(strtolower($registration->getStatus())) ?>"><?= HtmlFilter::encode($registration->getStatus()) ?></span>
             </p>
+            <p><?= HtmlFilter::encode($registration->getEvent()?->getName()) ?></p>
             <ul>
                 <?php foreach ($registration->getParticipants() as $participant): ?>
                     <li><?= HtmlFilter::encode($participant->getName()) ?></li>
