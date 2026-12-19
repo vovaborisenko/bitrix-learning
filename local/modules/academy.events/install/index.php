@@ -4,6 +4,7 @@ use Academy\Events\MasterclassTable;
 use Academy\Events\ParticipantTable;
 use Academy\Events\RegistrationMasterclassTable;
 use Academy\Events\RegistrationTable;
+use Bitrix\Highloadblock\HighloadBlockTable;
 use Bitrix\Iblock\IblockTable;
 use Bitrix\Iblock\TypeTable;
 use Bitrix\Main\Application;
@@ -62,12 +63,18 @@ class academy_events extends CModule
                 $entity->createDbTable();
             }
         }
-        $this->installIblock();
+
+        $this->addUserField('USER', 'UF_COMPANY', 'string', 'Компания');
+        $this->addUserField(RegistrationTable::getUfId(), 'UF_MANAGER_NOTE', 'string', 'Комментарий организатора');
+
+        $iblockId = $this->installIblock();
+        $venueTable = $this->installVenues();
+        $this->installVenueProperty($iblockId, $venueTable);
 
         return true;
     }
 
-    private function installIblock(): void
+    private function installIblock(): int
     {
         Loader::includeModule('iblock');
 
@@ -99,7 +106,7 @@ class academy_events extends CModule
                 (new CIBlock())->Update($iblock['ID'], ['API_CODE' => 'Events']);
             }
 
-            return;
+            return (int)$iblock['ID'];
         }
 
         $iblockApi = new CIBlock();
@@ -131,6 +138,91 @@ class academy_events extends CModule
                 throw new SystemException($propertyApi->LAST_ERROR);
             }
         }
+
+        return (int)$iblockId;
+    }
+
+    private function installVenues(): string
+    {
+        Loader::includeModule('highloadblock');
+
+        $block = HighloadBlockTable::getList([
+            'select' => ['ID', 'TABLE_NAME', 'NAME'],
+            'filter' => ['=NAME' => 'AcademyEventsVenue'],
+        ])->fetch();
+
+        if (!$block) {
+            $result = HighloadBlockTable::add([
+                'NAME' => 'AcademyEventsVenue',
+                'TABLE_NAME' => 'academy_events_venue',
+            ]);
+
+            if (!$result->isSuccess()) {
+                throw new SystemException(implode('; ', $result->getErrorMessages()));
+            }
+            $block = [
+                'ID' => $result->getId(),
+                'TABLE_NAME' => 'academy_events_venue',
+            ];
+        }
+
+        $entityId = HighloadBlockTable::compileEntityId($block['ID']);
+        $this->addUserField($entityId, 'UF_NAME', 'string', 'Название', true);
+        $this->addUserField($entityId, 'UF_XML_ID', 'string', 'Код', true);
+
+        return $block['TABLE_NAME'];
+    }
+
+    private function installVenueProperty(int $iblockId, string $tableName): void
+    {
+        $exsist = CIBlockProperty::GetList([], [
+            'IBLOCK_ID' => $iblockId,
+            'CODE' => 'VENUE',
+        ])->Fetch();
+
+        if ($exsist) {
+            return;
+        }
+
+        $propertyApi = new CIBlockProperty();
+        $propertyAdded = $propertyApi->Add([
+            'IBLOCK_ID' => $iblockId,
+            'CODE' => 'VENUE',
+            'NAME' => 'Площидка',
+            'PRPERTY_TYPE' => 'S',
+            'USER_TYPE' => 'directory',
+            'USER_TYPE_SETTINGS' => ['TABLE_NAME' => $tableName],
+        ]);
+        if (!$propertyAdded) {
+            throw new SystemException($propertyApi->LAST_ERROR);
+        }
+    }
+
+    private function addUserField(string $entityId, string $fieldName, string $type, string $label, bool $mandatory = false): void
+    {
+        $exsist = CUserTypeEntity::GetList([], [
+            'ENTITY_ID' => $entityId,
+            'FIELD_NAME' => $fieldName,
+        ])->Fetch();
+
+        if ($exsist) {
+            return;
+        }
+
+        $fieldId = (new CUserTypeEntity())->Add([
+            'ENTITY_ID' => $entityId,
+            'FIELD_NAME' => $fieldName,
+            'USER_TYPE_ID' => $type,
+            'MANDATORY' => $mandatory ? 'Y' : 'N',
+            'EDIT_FORM_LABEL' => ['ru' => $label],
+            'LIST_COLUMN_LABEL' => ['ru' => $label],
+        ]);
+
+        if (!$fieldId) {
+            global $APPLICATION;
+            $exception = $APPLICATION->GetException();
+            throw new SystemException($exception ? $exception->GetString() : 'Не удалось создать поле ' . $fieldName);
+        }
     }
 
     public function UnInstallDB()
@@ -144,6 +236,7 @@ class academy_events extends CModule
                 $connection->dropTable($tableName);
             }
         }
+        (new CUserTypeEntity())->DropEntity(RegistrationTable::getUfId());
 
         Option::delete($this->MODULE_ID);
 

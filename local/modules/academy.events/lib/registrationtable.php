@@ -34,6 +34,11 @@ class RegistrationTable extends DataManager
         return 'academy_events_registration';
     }
 
+    public static function getUfId(): string
+    {
+        return 'ACADEMY_EVENTS_REGISTRATION';
+    }
+
     public static function getMap(): array
     {
         return [
