@@ -169,6 +169,7 @@ class academy_events extends CModule
         $entityId = HighloadBlockTable::compileEntityId($block['ID']);
         $this->addUserField($entityId, 'UF_NAME', 'string', 'Название', true);
         $this->addUserField($entityId, 'UF_XML_ID', 'string', 'Код', true);
+        $this->addUserField($entityId, 'UF_CAPACITY', 'integer', 'Вместимость', true);
 
         return $block['TABLE_NAME'];
     }
@@ -188,7 +189,7 @@ class academy_events extends CModule
         $propertyAdded = $propertyApi->Add([
             'IBLOCK_ID' => $iblockId,
             'CODE' => 'VENUE',
-            'NAME' => 'Площидка',
+            'NAME' => 'Площадка',
             'PRPERTY_TYPE' => 'S',
             'USER_TYPE' => 'directory',
             'USER_TYPE_SETTINGS' => ['TABLE_NAME' => $tableName],

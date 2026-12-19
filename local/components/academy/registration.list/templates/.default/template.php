@@ -21,13 +21,20 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
             <li><?= HtmlFilter::encode($stat['STATUS']) ?>: <?= (int)$stat['CNT'] ?></li>
         <?php endforeach; ?>
     </ul>
-    <?php foreach ($arResult['REGISTRATIONS'] as $registration): ?>
+    <?php foreach ($arResult['REGISTRATIONS'] as $registration):
+        $status = $registration->getStatus();
+        $venueCode = $registration->getEvent()?->get('VENUE')?->getValue();
+        $venue = $arResult['VENUES'][$venueCode];
+    ?>
         <div class="academy-registration">
             <p>
                 Заявка № <?= (int)$registration->getId() ?>
-                <span class="events-status events-status--<?= HtmlFilter::encode(strtolower($registration->getStatus())) ?>"><?= HtmlFilter::encode($registration->getStatus()) ?></span>
+                <span class="events-status events-status--<?= HtmlFilter::encode(strtolower($status)) ?>"><?= HtmlFilter::encode($status) ?></span>
             </p>
             <p><?= HtmlFilter::encode($registration->getEvent()?->getName()) ?></p>
+
+            <p><?= HtmlFilter::encode($venue['NAME']) . ', ' . HtmlFilter::encode($venue['CAPACITY']) . ' мест' ?>
+            </p>
             <ul>
                 <?php foreach ($registration->getParticipants() as $participant): ?>
                     <li><?= HtmlFilter::encode($participant->getName()) ?></li>
