@@ -1,6 +1,7 @@
 <?php
 
 use Academy\Events\RegistrationTable;
+use Bitrix\Highloadblock\HighloadBlockTable;
 use Bitrix\Main\Engine\CurrentUser;
 use Bitrix\Main\Loader;
 use Bitrix\Main\ORM\Fields\ExpressionField;
@@ -37,7 +38,7 @@ class AcademyRegistrationListComponent extends CBitrixComponent
                 'offset' => $navigation->getOffset(),
                 'limit' => $navigation->getLimit(),
             ])->fetchCollection();
-            $registrations->fill(['EVENT', 'PARTICIPANTS', 'MASTERCLASSES']);
+            $registrations->fill(['EVENT', 'EVENT.VENUE', 'PARTICIPANTS', 'MASTERCLASSES']);
 
             $this->arResult['REGISTRATIONS'] = $registrations;
             $this->arResult['NAVIGATION'] = $navigation;
@@ -50,6 +51,21 @@ class AcademyRegistrationListComponent extends CBitrixComponent
                 ->fetchAll();
 
             $this->arResult['STATS'] = $stats;
+
+            $block = HighloadBlockTable::getList(['filter' => ['=NAME' => 'AcademyEventsVenue']])->fetch();
+            $venueClass = HighloadBlockTable::compileEntity($block)->getDataClass();
+            $venueCodes = array_map(fn($registration) => $registration->getEvent()->getVenue()->getValue(), $registrations->getAll());
+
+            $venues = $venueClass::query()
+                ->setSelect([
+                    'CODE' => 'UF_XML_ID',
+                    'NAME' => 'UF_NAME',
+                    'CAPACITY' => 'UF_CAPACITY',
+                ])
+                ->whereIn('UF_XML_ID', $venueCodes)
+                ->fetchAll();
+
+            $this->arResult['VENUES'] = array_column($venues, null, 'CODE');
         }
 
         $this->includeComponentTemplate();
