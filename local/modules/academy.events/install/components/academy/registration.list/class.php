@@ -54,7 +54,7 @@ class AcademyRegistrationListComponent extends CBitrixComponent
 
             $block = HighloadBlockTable::getList(['filter' => ['=NAME' => 'AcademyEventsVenue']])->fetch();
             $venueClass = HighloadBlockTable::compileEntity($block)->getDataClass();
-            $venueCodes = array_map(fn($registration) => $registration->getEvent()->getVenue()->getValue(), $registrations->getAll());
+            $venueCodes = array_map(fn($registration) => $registration->getEvent()->getVenue()?->getValue(), $registrations->getAll());
 
             $venues = $venueClass::query()
                 ->setSelect([

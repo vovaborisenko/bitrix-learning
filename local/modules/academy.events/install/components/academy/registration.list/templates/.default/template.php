@@ -33,8 +33,12 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
             </p>
             <p><?= HtmlFilter::encode($registration->getEvent()?->getName()) ?></p>
 
-            <p><?= HtmlFilter::encode($venue['NAME']) . ', ' . HtmlFilter::encode($venue['CAPACITY']) . ' мест' ?>
-            </p>
+            <?php if ($venue): ?>
+                <p><?= HtmlFilter::encode($venue['NAME']) . ', ' . HtmlFilter::encode($venue['CAPACITY']) . ' мест' ?></p>
+            <?php else: ?>
+                <p>Место проведения скоро появится</p>
+            <?php endif; ?>
+
             <ul>
                 <?php foreach ($registration->getParticipants() as $participant): ?>
                     <li><?= HtmlFilter::encode($participant->getName()) ?></li>
