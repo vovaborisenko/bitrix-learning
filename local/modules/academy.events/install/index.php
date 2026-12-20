@@ -1,5 +1,7 @@
 <?php
 
+use Academy\Events\EventHandler\RegistrationHandler;
+use Academy\Events\EventHandler\UserHandler;
 use Academy\Events\MasterclassTable;
 use Academy\Events\ParticipantTable;
 use Academy\Events\RegistrationMasterclassTable;
@@ -9,6 +11,7 @@ use Bitrix\Iblock\IblockTable;
 use Bitrix\Iblock\TypeTable;
 use Bitrix\Main\Application;
 use Bitrix\Main\Config\Option;
+use Bitrix\Main\EventManager;
 use Bitrix\Main\IO\Directory;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Localization\Loc;
@@ -43,12 +46,14 @@ class academy_events extends CModule
         ModuleManager::registerModule($this->MODULE_ID);
         $this->InstallDB();
         $this->InstallFiles();
+        $this->InstallEvents();
     }
 
     public function DoUninstall()
     {
         $this->UnInstallFiles();
         $this->UnInstallDB();
+        $this->UnInstallEvents();
         ModuleManager::unRegisterModule($this->MODULE_ID);
     }
 
@@ -70,6 +75,27 @@ class academy_events extends CModule
         $iblockId = $this->installIblock();
         $venueTable = $this->installVenues();
         $this->installVenueProperty($iblockId, $venueTable);
+
+        EventManager::getInstance()->registerEventHandler(
+            $this->MODULE_ID,
+            'OnAfterRegistrationAdd',
+            $this->MODULE_ID,
+            RegistrationHandler::class,
+            'onAfterRegistrationAdd'
+        );
+        EventManager::getInstance()->registerEventHandler(
+            'main',
+            'OnUserDelete',
+            $this->MODULE_ID,
+            UserHandler::class,
+            'onUserDelete'
+        );
+        CAgent::AddAgent(
+            '\Academy\Events\Agent\ReminderAgent::run();',
+            $this->MODULE_ID,
+            'N',
+            86400
+        );
 
         return true;
     }
@@ -239,6 +265,21 @@ class academy_events extends CModule
         }
         (new CUserTypeEntity())->DropEntity(RegistrationTable::getUfId());
 
+        EventManager::getInstance()->unRegisterEventHandler(
+            'academy.events',
+            'OnAfterRegistrationAdd',
+            $this->MODULE_ID,
+            RegistrationHandler::class,
+            'onAfterRegistrationAdd'
+        );
+        EventManager::getInstance()->unRegisterEventHandler(
+            'main',
+            'OnUserDelete',
+            $this->MODULE_ID,
+            UserHandler::class,
+            'onUserDelete'
+        );
+
         Option::delete($this->MODULE_ID);
 
         return true;
@@ -270,6 +311,44 @@ class academy_events extends CModule
     {
         Directory::deleteDirectory($_SERVER['DOCUMENT_ROOT'] . '/local/components/academy/event.host');
         Directory::deleteDirectory($_SERVER['DOCUMENT_ROOT'] . '/local/components/academy/registration.list');
+
+        return true;
+    }
+
+    public function InstallEvents()
+    {
+        $type = new CEventType();
+        $type->Add([
+            'LID' => 'ru',
+            'EVENT_NAME' => 'ACADEMY_EVENTS_REGISTRATION',
+            'NAME' => 'Заявка на мероприятие принята',
+            'DESCRIPTION' => "#EMAIL_TO# — email участника\n#REGISTRATION_ID# — номер заявки\n#EVENT_NAME# — мероприятие\n#SEATS# — количество мест",
+        ]);
+
+        $message = new CEventMessage();
+        $message->Add([
+            'ACTIVE' => 'Y',
+            'EVENT_NAME' => 'ACADEMY_EVENTS_REGISTRATION',
+            'LID' => ['s1'],
+            'EMAIL_FROM' => '#DEFAULT_EMAIL_FROM#',
+            'EMAIL_TO' => '#EMAIL_TO#',
+            'SUBJECT' => 'Заявка № #REGISTRATION_ID# принята',
+            'BODY_TYPE' => 'text',
+            'MESSAGE' => "Вы записаны на мероприятие «#EVENT_NAME#».\nКоличество мест: #SEATS#.",
+        ]);
+
+        return true;
+    }
+
+    public function UnInstallEvents()
+    {
+        $by = 'id';
+        $order = 'asc';
+        $messages = CEventMessage::GetList($by, $order, ['TYPE_ID' => 'ACADEMY_EVENTS_REGISTRATION']);
+        while ($message = $messages->Fetch()) {
+            CEventMessage::Delete($message['ID']);
+        }
+        CEventType::Delete('ACADEMY_EVENTS_REGISTRATION');
 
         return true;
     }

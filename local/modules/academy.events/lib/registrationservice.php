@@ -6,6 +6,7 @@ use Bitrix\Iblock\Elements\ElementEventsTable;
 use Bitrix\Main\Application;
 use Bitrix\Main\DB\SqlExpression;
 use Bitrix\Main\Error;
+use Bitrix\Main\Event;
 use Bitrix\Main\ORM\Data\AddResult;
 
 class RegistrationService
@@ -73,6 +74,10 @@ class RegistrationService
                 }
 
                 $connection->commitTransaction();
+
+                (new Event('academy.events', 'OnAfterRegistrationAdd', [
+                    'ID' => $result->getId(),
+                ]))->send();
 
                 return $result;
             } catch (\Throwable $exception) {
