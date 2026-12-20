@@ -1,5 +1,6 @@
 <?php
 
+use Academy\Events\Agent\ReminderAgent;
 use Academy\Events\MasterclassTable;
 use Academy\Events\ParticipantTable;
 use Academy\Events\RegistrationService;
@@ -38,6 +39,8 @@ $result = $service->register(
     'anna@example.com',
     ['Анна Fred', 'Ret Grient', 'Greg Tom']
 );
+
+ReminderAgent::run();
 
 ?>
 <?php if ($result->isSuccess()): ?>

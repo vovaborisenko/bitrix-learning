@@ -324,6 +324,12 @@ class academy_events extends CModule
             'NAME' => 'Заявка на мероприятие принята',
             'DESCRIPTION' => "#EMAIL_TO# — email участника\n#REGISTRATION_ID# — номер заявки\n#EVENT_NAME# — мероприятие\n#SEATS# — количество мест",
         ]);
+        $type->Add([
+            'LID' => 'ru',
+            'EVENT_NAME' => 'ACADEMY_EVENTS_REMINDER',
+            'NAME' => 'Напоминание о мероприятии',
+            'DESCRIPTION' => "#EMAIL_TO# — email участника\n#EVENT_NAME# — мероприятие\n#EVENT_DATE# — дата мероприятия",
+        ]);
 
         $message = new CEventMessage();
         $message->Add([
@@ -336,6 +342,16 @@ class academy_events extends CModule
             'BODY_TYPE' => 'text',
             'MESSAGE' => "Вы записаны на мероприятие «#EVENT_NAME#».\nКоличество мест: #SEATS#.",
         ]);
+        $message->Add([
+            'ACTIVE' => 'Y',
+            'EVENT_NAME' => 'ACADEMY_EVENTS_REMINDER',
+            'LID' => ['s1'],
+            'EMAIL_FROM' => '#DEFAULT_EMAIL_FROM#',
+            'EMAIL_TO' => '#EMAIL_TO#',
+            'SUBJECT' => 'Мероприятие уже завтра',
+            'BODY_TYPE' => 'text',
+            'MESSAGE' => "Напоминаем, что уже завтра (#EVENT_DATE#) состоится мероприятие «#EVENT_NAME#».\nНе забудьте сообщить вашей команде об этом.\nЖдем Вас с нетерпением.",
+        ]);
 
         return true;
     }
@@ -344,11 +360,19 @@ class academy_events extends CModule
     {
         $by = 'id';
         $order = 'asc';
-        $messages = CEventMessage::GetList($by, $order, ['TYPE_ID' => 'ACADEMY_EVENTS_REGISTRATION']);
+        $messages = CEventMessage::GetList($by, $order, [
+            'TYPE_ID' => [
+                'ACADEMY_EVENTS_REGISTRATION',
+                'ACADEMY_EVENTS_REMINDER',
+            ],
+        ]);
+
         while ($message = $messages->Fetch()) {
             CEventMessage::Delete($message['ID']);
         }
+
         CEventType::Delete('ACADEMY_EVENTS_REGISTRATION');
+        CEventType::Delete('ACADEMY_EVENTS_REMINDER');
 
         return true;
     }
