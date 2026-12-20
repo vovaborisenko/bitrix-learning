@@ -1,8 +1,8 @@
 <?php
+
 use Bitrix\Main\Text\HtmlFilter;
 
-if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
-{
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
     die();
 }
 
@@ -31,11 +31,18 @@ $templateData = [
         <?php endforeach; ?>
         <?php if ($arResult['HOST']): ?>
             <dt>Ведущий</dt>
-            <dd><a href="<?= HtmlFilter::encode($arResult['HOST']['URL']) ?>"><?= 
-              HtmlFilter::encode($arResult['HOST']['NAME']) 
-            ?></a></dd>
+            <dd><a href="<?= HtmlFilter::encode($arResult['HOST']['URL']) ?>"><?=
+                                                                                HtmlFilter::encode($arResult['HOST']['NAME'])
+                                                                                ?></a></dd>
         <?php endif; ?>
     </dl>
     <div class="event-card__text"><?= $arResult['DETAIL_TEXT'] ?></div>
     <p><a href="<?= $arResult['LIST_PAGE_URL'] ?>">Вся афиша</a></p>
 </article>
+<form data-event-id="<?= $arResult['ID'] ?>" class="event-registration js-registration-form">
+    <h2 class="event-registration__title">Записаться</h2>
+    <p class="event-registration__message js-registration-message"></p>
+    <label for="participants" class="event-registration__label">Участники, по одному на строку</label>
+    <textarea name="participants" id="participants" class="event-registration__names"></textarea>
+    <button class="event-registration__submit js-registration-submit">Записаться</button>
+</form>

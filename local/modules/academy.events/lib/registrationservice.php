@@ -13,11 +13,28 @@ class RegistrationService
 {
     public function register(int $eventId, int $userId, string $email, array $participants): AddResult
     {
+
+        if (!count($participants)) {
+            return (new AddResult())->addError(new Error('Укажите хотя бы одного участника'));
+        }
+
         $connection = Application::getConnection();
         $lockName = 'academy_events_registration_' . $eventId;
 
         if (!$connection->lock($lockName, 5)) {
             return (new AddResult())->addError(new Error('Попробуйте записаться еще раз'));
+        }
+
+        $isRegistrationExist = $connection->queryScalar(new SqlExpression(
+            'SELECT ID FROM ?# WHERE EVENT_ID = ?i AND STATUS <> ?s AND USER_ID = ?i',
+            RegistrationTable::getTableName(),
+            $eventId,
+            RegistrationTable::STATUS_CANCELLED,
+            $userId,
+        ));
+
+        if ($isRegistrationExist) {
+            return (new AddResult())->addError(new Error('Вы уже записаны на это мероприятие'));
         }
 
         try {
