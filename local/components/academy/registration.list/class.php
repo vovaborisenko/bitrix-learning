@@ -1,5 +1,6 @@
 <?php
 
+use Academy\Events\Access;
 use Academy\Events\RegistrationTable;
 use Bitrix\Highloadblock\HighloadBlockTable;
 use Bitrix\Main\Engine\CurrentUser;
@@ -19,11 +20,18 @@ class AcademyRegistrationListComponent extends CBitrixComponent
             return;
         }
 
+        $isAllMode = $this->arParams['MODE'] === 'all';
         $userId = (int)CurrentUser::get()->getId();
-        $this->arResult['AUTHORIZED'] = $userId > 0;
+        $isOrganizer = Access::isOrganizer(CurrentUser::get());
+        $this->arResult['IS_AUTHORIZED'] = $userId > 0;
+        $this->arResult['IS_ORGANIZER'] = $isOrganizer;
 
-        if ($userId > 0) {
-            $filter = ['=USER_ID' => $userId];
+        if ($isAllMode && !$isOrganizer) {
+            $this->arResult['IS_FOBBIDEN'] = true;
+        } elseif ($userId > 0) {
+            $filter = $isAllMode
+                ? []
+                : ['=USER_ID' => $userId];
 
             $navigation = new PageNavigation('registrations');
             $navigation
@@ -43,12 +51,16 @@ class AcademyRegistrationListComponent extends CBitrixComponent
             $this->arResult['REGISTRATIONS'] = $registrations;
             $this->arResult['NAVIGATION'] = $navigation;
 
-            $stats = RegistrationTable::query()
+            $statsQuery = RegistrationTable::query()
                 ->registerRuntimeField(new ExpressionField('CNT', 'COUNT(*)'))
                 ->setSelect(['STATUS', 'CNT'])
-                ->where('USER_ID', $userId)
-                ->setGroup('STATUS')
-                ->fetchAll();
+                ->setGroup('STATUS');
+
+            if (!$isAllMode) {
+                $statsQuery->where('USER_ID', $userId);
+            }
+
+            $stats = $statsQuery->fetchAll();
 
             $this->arResult['STATS'] = $stats;
 
