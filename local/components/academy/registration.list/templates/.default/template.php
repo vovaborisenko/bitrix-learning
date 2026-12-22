@@ -1,5 +1,6 @@
 <?php
 
+use Academy\Events\RegistrationTable;
 use Bitrix\Main\Text\HtmlFilter;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
@@ -11,8 +12,10 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
  * @var CMain $APPLICATION
  */
 ?>
-<?php if (!$arResult['AUTHORIZED']): ?>
+<?php if (!$arResult['IS_AUTHORIZED']): ?>
     <p>Войдите, чтобы увидеть заявки</p>
+<?php elseif ($arResult['IS_FOBBIDEN']): ?>
+    <p>Недостаточно прав</p>
 <?php elseif (!count($arResult['REGISTRATIONS'])): ?>
     <p>Заявок пока нет</p>
 <?php else: ?>
@@ -26,7 +29,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
         $venueCode = $registration->getEvent()?->get('VENUE')?->getValue();
         $venue = $arResult['VENUES'][$venueCode];
     ?>
-        <div class="academy-registration">
+        <div data-id="<?= (int)$registration->getId() ?>" class="academy-registration">
             <p>
                 Заявка № <?= (int)$registration->getId() ?>
                 <span class="events-status events-status--<?= HtmlFilter::encode(strtolower($status)) ?>"><?= HtmlFilter::encode($status) ?></span>
@@ -49,6 +52,9 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
                     <?= HtmlFilter::encode($masterclass->getTitle()) ?><br>
                 <?php endforeach; ?>
             </p>
+            <?php if ($status !== RegistrationTable::STATUS_CANCELLED): ?>
+                <button type="button" class="js-registration-cancel-button">Отменить</button>
+            <?php endif; ?>
         </div>
     <?php endforeach; ?>
     <?php

@@ -1,5 +1,6 @@
 <?php
 
+use Academy\Events\Access;
 use Academy\Events\RegistrationTable;
 use Bitrix\Main\Application;
 use Bitrix\Main\Context;
@@ -36,7 +37,7 @@ $connection = Application::getConnection();
 $tracker = $connection->startTracker(true);
 $result = $connection->query($sql);
 ?>
-<?php if (CurrentUser::get()->isAdmin()): ?>
+<?php if (Access::isOrganizer(CurrentUser::get())): ?>
     <p>Выбранный статус <?= HtmlFilter::encode($status) ?></p>
     <div class="events-table-wrap">
         <table>

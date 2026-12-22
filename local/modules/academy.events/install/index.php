@@ -12,6 +12,7 @@ use Bitrix\Iblock\TypeTable;
 use Bitrix\Main\Application;
 use Bitrix\Main\Config\Option;
 use Bitrix\Main\EventManager;
+use Bitrix\Main\GroupTable;
 use Bitrix\Main\IO\Directory;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Localization\Loc;
@@ -96,6 +97,7 @@ class academy_events extends CModule
             'N',
             86400
         );
+        $this->installOrganizersGroup();
 
         return true;
     }
@@ -375,5 +377,26 @@ class academy_events extends CModule
         CEventType::Delete('ACADEMY_EVENTS_REMINDER');
 
         return true;
+    }
+
+    private function installOrganizersGroup(): void
+    {
+        $exists = GroupTable::getList([
+            'select' => ['ID'],
+            'filter' => ['=STRING_ID' => 'ACADEMY_EVENTS_ORGANIZERS'],
+        ])->fetch();
+        if ($exists) {
+            return;
+        }
+
+        $group = new CGroup();
+        $groupId = $group->Add([
+            'ACTIVE' => 'Y',
+            'NAME' => 'Организаторы мероприятий',
+            'STRING_ID' => 'ACADEMY_EVENTS_ORGANIZERS',
+        ]);
+        if (!$groupId) {
+            throw new SystemException($group->LAST_ERROR);
+        }
     }
 }

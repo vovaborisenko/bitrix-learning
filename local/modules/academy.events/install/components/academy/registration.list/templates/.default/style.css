@@ -11,18 +11,18 @@
     border-radius: var(--events-radius-l, 16px);
 }
 
-.academy-registration > p {
+.academy-registration>p {
     margin: 0;
     color: var(--events-text-body, #2A2F38);
 }
 
-.academy-registration > p:first-child {
+.academy-registration>p:first-child {
     color: var(--events-text, #16181D);
     font-size: 17px;
     font-weight: 600;
 }
 
-.academy-registration > ul {
+.academy-registration>ul {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -31,7 +31,7 @@
     list-style: none;
 }
 
-.academy-registration > ul li {
+.academy-registration>ul li {
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--events-chip, #EEF1F4);
@@ -53,6 +53,10 @@
     cursor: pointer;
 }
 
-.academy-registration button:hover {
+.academy-registration button:where(:hover:not(:disabled)) {
     background: var(--events-bg, #F5F6F8);
+}
+
+.academy-registration button:where(:disabled) {
+    cursor: default;
 }
