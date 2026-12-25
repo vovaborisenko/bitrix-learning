@@ -32,15 +32,19 @@ Loader::requireModule('academy.events');
 // print_r($venue);
 // die();
 
-$service = new RegistrationService();
-$result = $service->register(
-    3,
-    (int)CurrentUser::get()->getId(),
-    'anna@example.com',
-    ['Анна Fred', 'Ret Grient', 'Greg Tom']
-);
+// $service = new RegistrationService();
+// $result = $service->register(
+//     3,
+//     (int)CurrentUser::get()->getId(),
+//     'anna@example.com',
+//     ['Анна Fred', 'Ret Grient', 'Greg Tom']
+// );
 
-ReminderAgent::run();
+// ReminderAgent::run();
+
+$registration = RegistrationTable::getByPrimary(2)->fetchObject();
+$registration->setUfManagerNote('<img src=x onerror=alert(1)>');
+$registration->save();
 
 ?>
 <?php if ($result->isSuccess()): ?>
